@@ -250,6 +250,69 @@ namespace StudioRaming.WarudoBatchBuilder
                 }
             },
             {
+                "Library.ColumnWarudo",
+                new[]
+                {
+                    "WARUDO 로그",
+                    "WARUDO log",
+                    "WARUDO ログ"
+                }
+            },
+            {
+                "Library.WarudoOpened",
+                new[]
+                {
+                    "WARUDO가 {0}에 열었음",
+                    "opened by WARUDO at {0}",
+                    "{0} に WARUDO が開きました"
+                }
+            },
+            {
+                "Library.WarudoNotOpened",
+                new[]
+                {
+                    "이 빌드 이후 열리지 않음",
+                    "not opened since this build",
+                    "このビルド以降は開かれていません"
+                }
+            },
+            {
+                "Library.WarudoErrors",
+                new[]
+                {
+                    "· 오류 {0}",
+                    "· {0} error(s)",
+                    "· エラー {0}"
+                }
+            },
+            {
+                "Library.WarudoErrorsTip",
+                new[]
+                {
+                    "WARUDO 로그에서 이 모드를 연 직후 예외 {0}건이 기록됐습니다. 행 메뉴에서 WARUDO 로그를 열 수 있습니다.",
+                    "WARUDO logged {0} exception(s) right after it opened this mod. The row menu shows the log file.",
+                    "このモッドを開いた直後に WARUDO が例外を {0} 件記録しました。行メニューからログを開けます。"
+                }
+            },
+            {
+                "Library.WarudoTip",
+                new[]
+                {
+                    "WARUDO 자체 로그(Player.log)에서 읽은 정황입니다. 열렸다는 기록이 모드가 제대로 동작한다는 보증은 아닙니다. 시각은 참조 기록 직전 타임스탬프 줄 기준입니다.",
+                    "Read from WARUDO's own log (Player.log). An open is evidence only, not a guarantee that the mod works. The time is from the last time-stamped log line before the reference.",
+                    "WARUDO 自身のログ(Player.log)から読み取った状況証拠です。開かれた記録は、モッドが正しく動作する保証ではありません。時刻は参照の直前にある時刻付き行のものです。"
+                }
+            },
+            {
+                "Library.MenuRevealWarudoLog",
+                new[]
+                {
+                    "WARUDO 로그 보기",
+                    "Show WARUDO log",
+                    "WARUDO ログを表示"
+                }
+            },
+            {
                 "Library.RowTipUntracked",
                 new[]
                 {

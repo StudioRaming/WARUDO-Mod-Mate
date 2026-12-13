@@ -18,9 +18,37 @@ namespace StudioRaming.WarudoBatchBuilder
         private const string OptionFileName = "Warudo.NiloToon.json";
         private const double RecheckSeconds = 2.0;
 
+        // The WARUDO folder the read was made for, found on the same worker pass: where it came from ("a" output folder,
+        // "b" WARUDO folder setting, "c" Steam, as in WbbWarudoLocator.ResolveForOutput), whether it has a Managed folder, and
+        // every Steam candidate. The Build tab shows it from here, so its layout never checks a folder itself.
+        public sealed class FolderInfo
+        {
+            public static readonly FolderInfo None = new FolderInfo("", "", false, new WbbWarudoLocator.SteamCandidate[0]);
+            public readonly string root;
+            public readonly string source;
+            public readonly bool hasManaged;
+            public readonly System.Collections.Generic.IList<WbbWarudoLocator.SteamCandidate> candidates;
+
+            public FolderInfo(string root, string source, bool hasManaged, System.Collections.Generic.IList<WbbWarudoLocator.SteamCandidate> candidates)
+            {
+                this.root = root;
+                this.source = source;
+                this.hasManaged = hasManaged;
+                this.candidates = candidates;
+            }
+
+            // The candidate list is one object per Steam search, so the same search compares equal by reference.
+            public bool SameAs(FolderInfo other)
+            {
+                return other != null && root == other.root && source == other.source && hasManaged == other.hasManaged
+                    && ReferenceEquals(candidates, other.candidates);
+            }
+        }
+
         // One finished read. Never changed after it is made, so the worker can hand it to the main thread whole.
         private sealed class Snapshot
         {
+            public FolderInfo folder = FolderInfo.None;
             public readonly string path;
             public readonly bool exists;
             public readonly DateTime writeTimeUtc;
@@ -68,6 +96,12 @@ namespace StudioRaming.WarudoBatchBuilder
         internal static bool Ready
         {
             get { return Volatile.Read(ref finished) != null; }
+        }
+
+        // The WARUDO folder of the last finished read. Main thread; reads no disk.
+        public static FolderInfo Folder
+        {
+            get { return current.folder; }
         }
 
         public static WbbUtil.PipelineKind? Read(out string source)
@@ -135,7 +169,8 @@ namespace StudioRaming.WarudoBatchBuilder
             if (done == null)
                 return false;
             started = false;
-            bool changed = done.kind != current.kind || !string.Equals(done.source, current.source, StringComparison.Ordinal);
+            bool changed = done.kind != current.kind || !string.Equals(done.source, current.source, StringComparison.Ordinal)
+                || !done.folder.SameAs(current.folder);
             current = done;
             // Retried every few seconds while it fails, so the same message is logged once.
             if (done.warning.Length > 0 && !string.Equals(done.warning, lastWarning, StringComparison.Ordinal))
@@ -151,10 +186,18 @@ namespace StudioRaming.WarudoBatchBuilder
         private static Snapshot Resolve(Snapshot last, WbbWarudoLocator.AmbientInputs inputs)
         {
             // The WARUDO the builds use (the WARUDO folder setting before Steam), not only a Steam install.
-            string root = WbbWarudoLocator.ResolveAmbient(inputs);
+            string folderSource;
+            string root = WbbWarudoLocator.ResolveAmbient(inputs, out folderSource);
             if (string.IsNullOrEmpty(root))
                 return NotFound;
+            var folder = new FolderInfo(root, folderSource, WbbWarudoLocator.ManagedExists(root), WbbWarudoLocator.SteamCandidates());
+            Snapshot read = ReadOption(last, root, folder);
+            read.folder = folder;
+            return read;
+        }
 
+        private static Snapshot ReadOption(Snapshot last, string root, FolderInfo folder)
+        {
             string path = Path.Combine(root, "Plugins", "Data", OptionFileName);
             bool exists = File.Exists(path);
             DateTime writeTimeUtc = DateTime.MinValue;
@@ -169,7 +212,7 @@ namespace StudioRaming.WarudoBatchBuilder
                 warning = "Could not read the WARUDO pipeline option time: " + e.Message;
             }
 
-            if (last != null && last.readable && path == last.path && exists == last.exists && writeTimeUtc == last.writeTimeUtc)
+            if (last != null && last.readable && path == last.path && exists == last.exists && writeTimeUtc == last.writeTimeUtc && folder.SameAs(last.folder))
                 return last;
             if (!exists)
                 return new Snapshot(path, false, writeTimeUtc, true, WbbUtil.PipelineKind.Urp, "default", warning);

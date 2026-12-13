@@ -361,6 +361,14 @@ namespace StudioRaming.WarudoBatchBuilder
 
         private const string OutputBackupFolder = "OutputBackups";
         private const string FailedOutputFolder = "Failed";
+        public static string OutputBackupDirectory
+        {
+            get
+            {
+                return WbbBuildLog.LibraryDirectory + "/" + OutputBackupFolder;
+            }
+        }
+
         public static string FailedOutputDirectory
         {
             get
@@ -399,6 +407,8 @@ namespace StudioRaming.WarudoBatchBuilder
                     File.Copy(entry.outputPath, entry.backupPath, false);
                     if (new FileInfo(entry.backupPath).Length != entry.originalLength)
                         throw new IOException("The backup copy has a different size.");
+                    // The note that lets the backup be put back without this journal; only a verified copy gets one.
+                    WbbOutputBackups.WriteSidecar(entry.backupPath, entry.outputPath);
                     entry.backupReady = true;
                     // Recovery deletes a backup the file does not mark ready, so the build must not overwrite the
                     // output while the file still says the copy is incomplete.
@@ -547,10 +557,15 @@ namespace StudioRaming.WarudoBatchBuilder
             try
             {
                 if (!File.Exists(path))
+                {
+                    WbbOutputBackups.DeleteSidecar(path);
                     return true;
+                }
+
                 if (!IsUnder(path, WbbBuildLog.LibraryDirectory + "/" + OutputBackupFolder))
                     return false;
                 File.Delete(path);
+                WbbOutputBackups.DeleteSidecar(path);
                 return true;
             }
             catch (Exception e)

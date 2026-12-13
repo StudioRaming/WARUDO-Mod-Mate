@@ -20,6 +20,13 @@ dotnet run --project tools/catalog-check -p:WarudoSdkRoslynDir="<modtool SDK>/Pa
   (INCONCLUSIVE) means `Warudo.Core.dll` has no generic type nested in a generic type, so the two generic nested cases
   could not be built and only 13 cases ran. Exit 3 is not a pass.
 
+Also run the WARUDO folder lookup check. It needs neither Unity nor WARUDO (it builds its own folders under the system
+temp folder) and must end with `PASS`:
+
+```
+dotnet run --project tools/locator-check
+```
+
 ## 2. Unity verification
 
 Run the four build cases and the reload check (`4-abort-by-reload.cs`) in `tools/unity-verify/README.md` in an empty

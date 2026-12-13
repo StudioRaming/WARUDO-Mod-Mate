@@ -368,6 +368,11 @@ namespace StudioRaming.WarudoBatchBuilder
             {
                 ClearAllSelection();
             });
+            menu.AddItem(LC("Build.SelectChanged"), false, delegate
+            {
+                pendingSelectChanged = true;
+                RequestRepaint();
+            });
             menu.AddSeparator("");
             for (int s = SortName; s <= SortState; s++)
             {

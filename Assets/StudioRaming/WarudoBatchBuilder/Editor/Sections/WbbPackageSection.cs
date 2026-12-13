@@ -13,6 +13,8 @@ namespace StudioRaming.WarudoBatchBuilder
         private const int MaxIndentDepth = 12;
         private const int MaxTargetRows = 6;
         private const int OverwritePreview = 5;
+        private const int OutsideStatusNames = 3;
+        private const int OutsideLogNames = 30;
         private const float RowChipGap = WbbSize.Package.RootBadgeReserve - WbbSize.Package.RootBadge;
         private const string PackageExtension = ".unitypackage";
         private const string Pfx = WbbUtil.PrefPrefix + "Package.";

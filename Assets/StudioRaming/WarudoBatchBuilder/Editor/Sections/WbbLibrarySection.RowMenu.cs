@@ -40,6 +40,15 @@ namespace StudioRaming.WarudoBatchBuilder
                 menu.AddDisabledItem(LC("Library.MenuRebuildMissing"));
             }
 
+            if (target.warudoErrors > 0)
+            {
+                menu.AddSeparator("");
+                menu.AddItem(LC("Library.MenuRevealWarudoLog"), false, delegate
+                {
+                    WbbUtil.RevealFolder(WbbWarudoLog.LogPath);
+                });
+            }
+
             menu.AddSeparator("");
             var deleteLabel = new GUIContent(L("Library.MenuDeleteOne", target.file.fileName + target.file.extension));
             menu.AddItem(deleteLabel, false, delegate

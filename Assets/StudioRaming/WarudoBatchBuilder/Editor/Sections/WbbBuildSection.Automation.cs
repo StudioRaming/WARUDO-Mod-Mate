@@ -11,6 +11,33 @@ namespace StudioRaming.WarudoBatchBuilder
             return automationGuids != null && automationGuids.Contains(guid);
         }
 
+        // The runner every window shares, for WbbAutomation to watch the batch it started. Null until a window has been enabled.
+        internal static WbbBuildRunner SharedRunner
+        {
+            get
+            {
+                return sharedRunner;
+            }
+        }
+
+        // True while the selection that SelectForBuild asked for is not in the list yet (it is applied on a repaint).
+        public bool SelectionPending
+        {
+            get
+            {
+                return pendingSelectGuids.Count > 0 || pendingRescan || itemsDirty || WbbPrefabIndex.Busy;
+            }
+        }
+
+        // The output folder the last build started from this tab used, the one the batch decided its WARUDO folder from.
+        public string StartedOutputDirectory
+        {
+            get
+            {
+                return resultOutputDir;
+            }
+        }
+
         public bool SelectForBuild(IList<string> prefabPaths, WbbExportType type, out string error)
         {
             error = "";
@@ -88,7 +115,7 @@ namespace StudioRaming.WarudoBatchBuilder
                 return false;
             }
 
-            if (pendingSelectGuids.Count > 0 || pendingRescan || itemsDirty || WbbPrefabIndex.Busy)
+            if (SelectionPending)
             {
                 error = "The selection is not applied yet. Let the window repaint once, then call again.";
                 return false;

@@ -247,6 +247,8 @@ namespace StudioRaming.WarudoBatchBuilder
                 GUILayout.Label(mismatchContent, mismatchStyle);
             }
 
+            if (warudoFolderLayout)
+                DrawWarudoFolderLine();
             if (!job.useFolderNamePrefix)
             {
                 LabeledText("Build.NamePrefix", job.namePrefix, delegate (string v)
@@ -386,6 +388,8 @@ namespace StudioRaming.WarudoBatchBuilder
             pipelineBadgeLayout = !IsPackageMode;
             warudoBadgeLayout = pipelineBadgeLayout && warudoKind.HasValue;
             pipelineMismatchLayout = warudoBadgeLayout && pipelineMismatch;
+            warudoFolderLayout = pipelineBadgeLayout && warudoFolder.root.Length > 0;
+            warudoFolderLeftoverLayout = warudoFolderLayout && warudoFolderLeftoverText.Length > 0;
             settingsMeasure.text = PresetButtonText();
             float preset = Mathf.Min(WbbStyles.ButtonWidth(settingsMeasure, UI.SRGlyph.ChevronDown), WbbSize.Build.PresetButtonMaxWidth);
             float header = WbbSize.Section.HeaderInset + control.left + settingsTitleWidth + WbbStyles.LayoutGap(control, control, WbbSize.SpaceMedium) + modeSegmentWidth + WbbStyles.LayoutGap(control, none) + preset + WbbSize.SpaceSmall;
@@ -418,6 +422,8 @@ namespace StudioRaming.WarudoBatchBuilder
             string sourceNow;
             WbbUtil.PipelineKind? warudo = WbbWarudoPipeline.Read(out sourceNow);
             int langVersion = WbbLang.Version;
+            if (WarudoFolderChanged())
+                RefreshWarudoFolder();
             if (kind == pipelineKind && langVersion == pipelineLangVersion && string.Equals(typeName, pipelineTypeName, System.StringComparison.Ordinal)
                 && warudo == warudoKind && sourceNow == warudoSource)
                 return;

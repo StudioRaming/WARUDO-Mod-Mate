@@ -88,12 +88,13 @@ namespace StudioRaming.WarudoBatchBuilder
                 return;
             try
             {
+                var index = new WbbRecordMatch(WbbDatabase.Records);
                 for (int i = 0; i < files.Count; i++)
                 {
                     var file = files[i];
                     if (file == null)
                         continue;
-                    file.matchedRecord = string.IsNullOrEmpty(file.fileName) ? null : WbbDatabase.FindLatestByModName(file.fileName);
+                    file.matchedRecord = index.Find(file.filePath, file.fileName, file.exportType);
                 }
             }
             catch (System.Exception e)

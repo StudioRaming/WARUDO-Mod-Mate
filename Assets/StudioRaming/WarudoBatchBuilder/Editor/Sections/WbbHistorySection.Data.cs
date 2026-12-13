@@ -68,6 +68,7 @@ namespace StudioRaming.WarudoBatchBuilder
             if (clearFileCache)
             {
                 fileExists.Clear();
+                backupsDirty = true;
                 lastRefreshTime = EditorApplication.timeSinceStartup;
             }
             var list = WbbDatabase.Records;
@@ -125,6 +126,16 @@ namespace StudioRaming.WarudoBatchBuilder
                 {
                     lastBuildRaw = string.IsNullOrEmpty(record.finishedIso) ? started : record.finishedIso;
                 }
+            }
+
+            var ordered = new List<WbbRecord>(rows.Count);
+            for (int i = 0; i < rows.Count; i++)
+                ordered.Add(rows[i].record);
+            long?[] deltas = WbbSizeRule.Deltas(ordered);
+            for (int i = 0; i < rows.Count; i++)
+            {
+                rows[i].sizeDelta = deltas[i];
+                rows[i].sizeDeltaText = deltas[i].HasValue ? WbbSizeRule.FormatDelta(deltas[i].Value) : "";
             }
 
             if (selected.Count > 0)

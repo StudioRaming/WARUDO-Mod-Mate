@@ -11,6 +11,7 @@ namespace StudioRaming.WarudoBatchBuilder
             displayDirty = false;
             displayLangVersion = WbbLang.Version;
             string noVersion = L("Library.NoVersion");
+            WbbWarudoLog.Snapshot warudoLog = WbbWarudoLog.Read();
             for (int i = 0; i < rows.Count; i++)
             {
                 var row = rows[i];
@@ -49,6 +50,7 @@ namespace StudioRaming.WarudoBatchBuilder
                 }
 
                 row.badgeContent = new GUIContent(string.Empty, L(tipKey));
+                ApplyWarudoState(row, warudoLog);
             }
 
             RebuildSummary();
@@ -239,6 +241,8 @@ namespace StudioRaming.WarudoBatchBuilder
                 RescanNow();
             }
 
+            // Starts the next log read when one is due; the result arrives through TickWarudoLog.
+            WbbWarudoLog.Read();
             if (displayDirty || displayLangVersion != WbbLang.Version)
                 RefreshDisplay();
             if (filterDirty)

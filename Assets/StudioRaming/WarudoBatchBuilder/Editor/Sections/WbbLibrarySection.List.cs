@@ -87,9 +87,17 @@ namespace StudioRaming.WarudoBatchBuilder
 
             Rect badgeRect = new Rect(right - WbbSize.Library.ColBadge, rect.y, WbbSize.Library.ColBadge, rect.height);
             right -= WbbSize.Library.ColBadgeStep;
+            Rect warudoRect = new Rect(0f, 0f, 0f, 0f);
+            if (ShowWarudoColumn(rect.width))
+            {
+                warudoRect = new Rect(right - ColWarudo, rect.y, ColWarudo, rect.height);
+                right -= ColWarudoStep;
+            }
+
             Rect nameRect = new Rect(left, rect.y, Mathf.Max(WbbSize.Library.NameMinWidth, right - left), rect.height);
             DrawHeaderLabel(nameRect, L("Ui.Library.ColumnName"), false);
             DrawHeaderLabel(badgeRect, L("Ui.Library.ColumnStatus"), true);
+            DrawHeaderLabel(warudoRect, L("Library.ColumnWarudo"), true);
             if (medium)
                 DrawHeaderLabel(versionRect, L("Ui.Library.ColumnVersion"), true);
             DrawHeaderLabel(sizeRect, L("Ui.Library.ColumnSize"), true);
@@ -181,6 +189,13 @@ namespace StudioRaming.WarudoBatchBuilder
 
             var badgeRect = new Rect(right - WbbSize.Library.ColBadge, rect.y, WbbSize.Library.ColBadge, rect.height);
             right -= WbbSize.Library.ColBadgeStep;
+            var warudoRect = new Rect(0f, 0f, 0f, 0f);
+            if (ShowWarudoColumn(rect.width))
+            {
+                warudoRect = new Rect(right - ColWarudo, rect.y, ColWarudo, rect.height);
+                right -= ColWarudoStep;
+            }
+
             var nameRect = new Rect(left, rect.y, Mathf.Max(WbbSize.Library.NameMinWidth, right - left), rect.height);
             bool nowChecked = WbbStyles.Checkbox(checkRect, isSelected);
             if (nowChecked != isSelected)
@@ -203,6 +218,12 @@ namespace StudioRaming.WarudoBatchBuilder
             WbbStyles.Badge(badgeRect, row.badgeText, row.badgeColor);
             if (row.badgeContent != null)
                 GUI.Label(badgeRect, row.badgeContent, GUIStyle.none);
+            if (warudoRect.width > 0f && row.warudoContent != null)
+            {
+                WbbStyles.Badge(warudoRect, row.warudoText, row.warudoColor);
+                GUI.Label(warudoRect, row.warudoContent, GUIStyle.none);
+            }
+
             if (medium)
                 GUI.Label(versionRect, row.versionText, rightMini);
             GUI.Label(sizeRect, row.sizeText, rightMini);
@@ -270,6 +291,9 @@ namespace StudioRaming.WarudoBatchBuilder
                 extra = L("Library.RowTipTracked", version, author, when, prefab);
             }
 
+            string warudo = WarudoRowTip(row);
+            if (warudo.Length > 0)
+                extra += "\n" + warudo;
             return L("Library.RowTip", row.nameText, row.file.filePath, row.sizeText, row.dateText, extra);
         }
     }

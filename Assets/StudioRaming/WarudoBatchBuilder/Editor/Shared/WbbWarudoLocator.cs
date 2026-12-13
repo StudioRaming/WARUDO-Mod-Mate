@@ -23,6 +23,7 @@ namespace StudioRaming.WarudoBatchBuilder
         // and only swaps the reference in, and a result made for an older generation is searched again.
         private static SteamSearch steamSearch;
         private static int searchGeneration;
+        private static readonly IList<SteamCandidate> NoCandidates = new List<SteamCandidate>().AsReadOnly();
         private static readonly Regex PathEntry = new Regex("\"path\"\\s+\"([^\"]+)\"", RegexOptions.IgnoreCase);
         private static readonly Regex LegacyEntry = new Regex("^\\s*\"\\d+\"\\s+\"([^\"]+)\"\\s*$", RegexOptions.Multiline);
         private static readonly Regex InstallDirEntry = new Regex("\"installdir\"\\s+\"([^\"]+)\"", RegexOptions.IgnoreCase);
@@ -61,6 +62,16 @@ namespace StudioRaming.WarudoBatchBuilder
                 default:
                     return root + "/Props";
             }
+        }
+
+        // Every Steam library's WARUDO folder from the last search, in library order, leftovers included. It is read from the
+        // search's own result and touches no disk when that search is current; when it is not (after Invalidate) it searches,
+        // so call it on a worker thread, not from OnGUI (WbbWarudoPipeline carries it to the Build tab).
+        public static IList<SteamCandidate> SteamCandidates()
+        {
+            if (DisableSteamLookupForTests)
+                return NoCandidates;
+            return Searched().candidates;
         }
 
         public static IList<string> SteamLibraries()
@@ -200,14 +211,28 @@ namespace StudioRaming.WarudoBatchBuilder
         // The disk half of AmbientStreamingAssets, in the same order: Steam is searched only when the batch root and the setting
         // give nothing. Safe off the main thread: it checks folders, and the Steam search it may run swaps its result in whole.
         // It does not report an unusable setting; the preflight does, through ResolveForOutput.
-        public static string ResolveAmbient(AmbientInputs inputs)
+        // `source` says where the folder came from, with the letters ResolveForOutput uses: "a" the running batch's folder
+        // (decided from the output path), "b" the WARUDO folder setting, "c" Steam. Empty when none was found.
+        public static string ResolveAmbient(AmbientInputs inputs, out string source)
         {
+            source = "";
             if (inputs.batch.Length > 0)
+            {
+                source = "a";
                 return inputs.batch;
+            }
+
             string root = SettingRoot(inputs.setting);
             if (root.Length > 0)
+            {
+                source = "b";
                 return root;
-            return inputs.steamDisabled ? "" : Searched().streamingAssets;
+            }
+
+            root = inputs.steamDisabled ? "" : Searched().streamingAssets;
+            if (root.Length > 0)
+                source = "c";
+            return root;
         }
 
         public static bool IsInsideWarudoData(string path, out string streamingAssetsRoot)
@@ -238,18 +263,37 @@ namespace StudioRaming.WarudoBatchBuilder
             return StreamingAssetsPath;
         }
 
+        // One Steam library's WARUDO folder. Never changed after it is made. hasManaged is false for a leftover:
+        // Warudo_Data/StreamingAssets stays behind in the old library when WARUDO moves to another one, and a leftover has no
+        // assemblies to check a build against.
+        public sealed class SteamCandidate
+        {
+            public readonly string streamingAssets;
+            public readonly string library;
+            public readonly bool hasManaged;
+
+            public SteamCandidate(string streamingAssets, string library, bool hasManaged)
+            {
+                this.streamingAssets = streamingAssets;
+                this.library = library;
+                this.hasManaged = hasManaged;
+            }
+        }
+
         // One finished Steam search. Never changed after it is made.
         private sealed class SteamSearch
         {
             public readonly int generation;
             public readonly string streamingAssets;
             public readonly IList<string> libraries;
+            public readonly IList<SteamCandidate> candidates;
 
-            public SteamSearch(int generation, string streamingAssets, List<string> libraries)
+            public SteamSearch(int generation, string streamingAssets, List<string> libraries, List<SteamCandidate> candidates)
             {
                 this.generation = generation;
                 this.streamingAssets = streamingAssets;
                 this.libraries = libraries.AsReadOnly();
+                this.candidates = candidates.AsReadOnly();
             }
         }
 
@@ -268,6 +312,7 @@ namespace StudioRaming.WarudoBatchBuilder
         {
             string found = "";
             var libraries = new List<string>();
+            var candidates = new List<SteamCandidate>();
             try
             {
                 string steam = SteamRoot();
@@ -277,15 +322,8 @@ namespace StudioRaming.WarudoBatchBuilder
                     string vdf = steam + "/steamapps/libraryfolders.vdf";
                     if (File.Exists(vdf))
                         ParseLibraryFolders(libraries, File.ReadAllText(vdf));
-                    for (int i = 0; i < libraries.Count; i++)
-                    {
-                        string candidate = CandidateFor(libraries[i]);
-                        if (!string.IsNullOrEmpty(candidate) && Directory.Exists(candidate))
-                        {
-                            found = candidate;
-                            break;
-                        }
-                    }
+                    candidates = CandidatesFor(libraries);
+                    found = PickSteamInstall(candidates);
                 }
             }
             catch (System.Exception e)
@@ -293,7 +331,37 @@ namespace StudioRaming.WarudoBatchBuilder
                 WbbUtil.LogWarning("WARUDO install lookup failed: " + e.Message);
             }
 
-            return new SteamSearch(generation, found, libraries);
+            return new SteamSearch(generation, found, libraries, candidates);
+        }
+
+        // The libraries that have a Warudo_Data/StreamingAssets folder, in library order, each checked for Managed once. This is
+        // the one disk pass of the search; the pick and the Build tab's list read its result.
+        internal static List<SteamCandidate> CandidatesFor(IList<string> libraries)
+        {
+            var list = new List<SteamCandidate>();
+            for (int i = 0; i < libraries.Count; i++)
+            {
+                string candidate = CandidateFor(libraries[i]);
+                if (string.IsNullOrEmpty(candidate) || !Directory.Exists(candidate))
+                    continue;
+                list.Add(new SteamCandidate(candidate, libraries[i], ManagedExists(candidate)));
+            }
+
+            return list;
+        }
+
+        // The WARUDO among the Steam candidates: the first whose Warudo_Data/Managed exists. Moving WARUDO to another library
+        // can leave Warudo_Data/StreamingAssets behind in the old one, and such a leftover has no assemblies to check a build
+        // against. When no library holds a real install the first leftover is returned, as before.
+        internal static string PickSteamInstall(IList<SteamCandidate> candidates)
+        {
+            for (int i = 0; i < candidates.Count; i++)
+            {
+                if (candidates[i].hasManaged)
+                    return candidates[i].streamingAssets;
+            }
+
+            return candidates.Count > 0 ? candidates[0].streamingAssets : "";
         }
 
         private static string SteamRoot()

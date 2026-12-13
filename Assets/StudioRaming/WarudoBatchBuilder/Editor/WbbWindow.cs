@@ -186,6 +186,18 @@ namespace StudioRaming.WarudoBatchBuilder
             return ok;
         }
 
+        // For WbbAutomation: whether the selection SelectForBuild asked for is still being applied, and the output folder the
+        // started build used.
+        public static bool AutomationSelectionPending()
+        {
+            return FindOrOpen().build.SelectionPending;
+        }
+
+        public static string AutomationOutputDirectory()
+        {
+            return FindOrOpen().build.StartedOutputDirectory;
+        }
+
         private static WbbWindow FindOrOpen()
         {
             WbbWindow[] open = Resources.FindObjectsOfTypeAll<WbbWindow>();

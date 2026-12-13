@@ -41,12 +41,30 @@ namespace StudioRaming.WarudoBatchBuilder
             return new AmbientInputs(Found ? StreamingAssetsPath : "");
         }
 
-        public static string ResolveAmbient(AmbientInputs inputs)
+        public static string ResolveAmbient(AmbientInputs inputs, out string source)
         {
             System.Threading.Interlocked.Increment(ref FolderChecks);
             FolderCheck.Wait();
             FolderCheckThread = System.Environment.CurrentManagedThreadId;
+            source = inputs.root.Length > 0 ? "c" : "";
             return inputs.root;
+        }
+
+        public sealed class SteamCandidate
+        {
+            public string streamingAssets = "";
+            public string library = "";
+            public bool hasManaged;
+        }
+
+        public static System.Collections.Generic.IList<SteamCandidate> SteamCandidates()
+        {
+            return new SteamCandidate[0];
+        }
+
+        public static bool ManagedExists(string streamingAssetsRoot)
+        {
+            return true;
         }
     }
 

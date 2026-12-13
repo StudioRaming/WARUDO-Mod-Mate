@@ -21,6 +21,7 @@ namespace StudioRaming.WarudoBatchBuilder
             copyGuid = "";
             restoreFailed = false;
             sourceSignature = "";
+            contentSignature = "";
             outputFilePath = "";
             outputSizeBytes = 0L;
             lastSize = -1L;
@@ -122,7 +123,7 @@ namespace StudioRaming.WarudoBatchBuilder
             return type;
         }
 
-        private static string ResolveOutputDirectory(WbbJob source)
+        internal static string ResolveOutputDirectory(WbbJob source)
         {
             string directory = source == null || source.outputDirectory == null ? "" : source.outputDirectory.Trim();
             if (string.IsNullOrEmpty(directory))

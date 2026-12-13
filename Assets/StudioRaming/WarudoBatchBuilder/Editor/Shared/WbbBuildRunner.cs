@@ -132,6 +132,7 @@ namespace StudioRaming.WarudoBatchBuilder
         private string copyGuid = "";
         private bool restoreFailed;
         private string sourceSignature = "";
+        private string contentSignature = "";
         private string outputFilePath = "";
         private long outputSizeBytes;
         private double itemStartTime;

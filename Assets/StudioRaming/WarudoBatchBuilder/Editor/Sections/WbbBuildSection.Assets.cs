@@ -164,9 +164,7 @@ namespace StudioRaming.WarudoBatchBuilder
                 return;
             }
 
-            WbbPrefs.SetString(WbbWarudoLocator.RootPrefKey, streaming);
-            preflightDirty = true;
-            RequestRepaint();
+            SetWarudoFolderSetting(streaming);
         }
 
         private void OpenThumbnail(string guid)

@@ -106,6 +106,8 @@ namespace StudioRaming.WarudoBatchBuilder
 
         public string fixupReport = "";
         public string buildLogPath = "";
+        // Hash of the prefab and all its dependencies when a prefab-sourced item succeeded (WbbContentSignature); empty on older records.
+        public string contentSignature = "";
     }
 
     public class WbbBuildItem

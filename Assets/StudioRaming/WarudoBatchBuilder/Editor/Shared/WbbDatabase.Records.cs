@@ -168,19 +168,5 @@ namespace StudioRaming.WarudoBatchBuilder
 
             return null;
         }
-
-        public static WbbRecord FindLatestByModName(string modName)
-        {
-            EnsureLoaded();
-            if (string.IsNullOrEmpty(modName))
-                return null;
-            for (int i = 0; i < records.Count; i++)
-            {
-                if (string.Equals(records[i].modName, modName, StringComparison.OrdinalIgnoreCase))
-                    return records[i];
-            }
-
-            return null;
-        }
     }
 }

@@ -116,9 +116,13 @@ namespace StudioRaming.WarudoBatchBuilder
             long totalBytes = 0L;
             bool canceled = false;
             var errors = new List<string>();
+            var outsideAssets = new SortedSet<string>(System.StringComparer.Ordinal);
             busy = true;
             try
             {
+                // The package is packed from the files on disk, so unsaved Inspector edits (materials, ScriptableObjects)
+                // would be missing. Once per export, before any dependency is collected, not per target or redraw.
+                AssetDatabase.SaveAssets();
                 for (int i = 0; i < plans.Count; i++)
                 {
                     Plan plan = plans[i];
@@ -129,7 +133,7 @@ namespace StudioRaming.WarudoBatchBuilder
                         break;
                     }
 
-                    List<WbbPackageAsset> collected = WbbPackageExporter.CollectDependencies(new[] { plan.prefabPath });
+                    List<WbbPackageAsset> collected = WbbPackageExporter.CollectDependencies(new[] { plan.prefabPath }, outsideAssets);
                     var keep = new List<WbbPackageAsset>();
                     for (int k = 0; k < collected.Count; k++)
                     {
@@ -188,10 +192,36 @@ namespace StudioRaming.WarudoBatchBuilder
             string summary = canceled ? L("Package.ResultCanceled", done, plans.Count, WbbUtil.FormatSize(totalBytes)) : L("Package.ResultOk", done, failed, WbbUtil.FormatSize(totalBytes));
             if (skippedAssets > 0)
                 summary += " " + L("Package.ResultSkipped", skippedAssets);
-            SetResultStatus(summary, failed > 0 || skippedAssets > 0 ? MessageType.Warning : MessageType.Info, dir);
+            if (outsideAssets.Count > 0)
+                summary += " " + L("Package.ResultOutside", outsideAssets.Count, DescribeOutsideAssets(outsideAssets, OutsideStatusNames));
+            SetResultStatus(summary, failed > 0 || skippedAssets > 0 || outsideAssets.Count > 0 ? MessageType.Warning : MessageType.Info, dir);
+            if (outsideAssets.Count > 0)
+                WbbUtil.LogWarning("Package export: " + outsideAssets.Count + " asset(s) in embedded or local packages are not included (a .unitypackage from Assets/ cannot carry them): " + DescribeOutsideAssets(outsideAssets, OutsideLogNames));
             WbbUtil.Log(summary + " -> " + dir);
             if (host != null)
                 host.RequestRepaint();
+        }
+
+        // First names only: a prefab that uses a whole embedded package can pull in hundreds of files.
+        private static string DescribeOutsideAssets(IEnumerable<string> paths, int limit)
+        {
+            var sb = new System.Text.StringBuilder();
+            int shown = 0;
+            int total = 0;
+            foreach (string path in paths)
+            {
+                total++;
+                if (shown >= limit)
+                    continue;
+                if (shown > 0)
+                    sb.Append(", ");
+                sb.Append(path);
+                shown++;
+            }
+
+            if (total > shown)
+                sb.Append(", ... +").Append(total - shown);
+            return sb.ToString();
         }
 
         private static string MakeFreePath(string dir, string baseName)

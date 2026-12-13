@@ -316,6 +316,8 @@ namespace StudioRaming.WarudoBatchBuilder
             if (wide)
                 GUI.Label(durationRect, row.durationText, rightMini);
             GUI.Label(sizeRect, row.sizeText, rightMini);
+            if (row.sizeDelta.HasValue)
+                GUI.Label(new Rect(sizeRect.x - WbbSize.History.ColSizeDelta, sizeRect.y, WbbSize.History.ColSizeDelta - WbbSize.SpaceSmall, sizeRect.height), row.sizeDeltaText, rightMini);
             if (medium)
                 GUI.Label(timeRect, row.timeText, rightMini);
             if (WbbStyles.IconButton(menuRect, WbbStyles.IconMenu, menuButtonContent.tooltip, WbbButtonKind.Secondary))

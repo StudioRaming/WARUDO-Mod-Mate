@@ -54,6 +54,10 @@ namespace StudioRaming.WarudoBatchBuilder
             public string badgeText = "";
             public Color badgeColor;
             public GUIContent badgeContent;
+            public string warudoText = "";
+            public Color warudoColor;
+            public GUIContent warudoContent;
+            public int warudoErrors;
         }
 
         private readonly WbbWindow host;
@@ -143,6 +147,7 @@ namespace StudioRaming.WarudoBatchBuilder
                 pathErrors[t] = "";
             }
 
+            SubscribeWarudoLog();
             sortMode = Mathf.Clamp(WbbPrefs.GetInt(Pfx + "Sort", 0), 0, 2);
             pathsOpen = WbbPrefs.GetBool(Pfx + "PathsOpen", false);
             RescanNow();
@@ -150,6 +155,7 @@ namespace StudioRaming.WarudoBatchBuilder
 
         public void OnDisable()
         {
+            UnsubscribeWarudoLog();
             for (int t = 0; t < TypeCount; t++)
                 WbbPrefs.SetBool(Pfx + "Type" + t, typeEnabled[t]);
             WbbPrefs.SetInt(Pfx + "Sort", sortMode);

@@ -181,6 +181,7 @@ namespace StudioRaming.WarudoBatchBuilder
             {
                 pendingBuild = false;
                 pendingThumbBatch = false;
+                pendingSelectChanged = false;
                 pendingThumbGuid = "";
                 return;
             }
@@ -204,6 +205,13 @@ namespace StudioRaming.WarudoBatchBuilder
             {
                 pendingThumbBatch = false;
                 GenerateThumbnailBatch();
+                return;
+            }
+
+            if (pendingSelectChanged)
+            {
+                pendingSelectChanged = false;
+                SelectChangedPrefabs();
             }
         }
     }

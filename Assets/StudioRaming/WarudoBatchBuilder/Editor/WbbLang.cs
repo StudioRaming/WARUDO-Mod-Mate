@@ -32,6 +32,8 @@ namespace StudioRaming.WarudoBatchBuilder
             Merge(UiTexts);
             Merge(FlowTexts);
             Merge(QuickIterateTexts);
+            Merge(BuildOutputTexts);
+            Merge(WarudoTexts);
         }
 
         private static void Merge(Dictionary<string, string[]> source)

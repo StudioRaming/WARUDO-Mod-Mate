@@ -50,7 +50,7 @@ Live Test, 아바타 리깅, 자동 셰이더 변환, 물리 세팅은 포함하
 | Windows PC와 Unity **2021.3.45f2** | 검증된 사용 환경입니다. 비슷한 버전 번호 대신 정확한 `f2`를 확인하세요. |
 | WARUDO Mod Tool SDK | `.warudo`를 만들 때 필요합니다. 도구 패키지에 SDK는 들어 있지 않습니다. |
 | WARUDO와 호환되는 프리팹·머티리얼·셰이더 | 실제 모드의 내용입니다. |
-| WARUDO | 만든 모드를 실제로 불러와 확인할 때 필요합니다. 자동 스크립트 모드로 빌드할 때도 같은 PC에 WARUDO가 있어야 합니다(Steam 자동 감지, 출력 경로, 또는 지정한 WARUDO 폴더). |
+| WARUDO | 만든 모드를 실제로 불러와 확인할 때 필요합니다. 자동 스크립트 모드로 빌드할 때도 같은 PC에 WARUDO가 있어야 합니다(Steam 자동 감지, 출력 경로, 또는 지정한 WARUDO 폴더). 빌드 화면의 "사용 중인 WARUDO" 줄이 어느 폴더를 쓰는지와 그 출처를 보여 줍니다. Steam 라이브러리가 여러 개이거나 WARUDO를 옮기고 남은 빈 폴더가 있으면 [WARUDO 선택]으로 쓸 WARUDO를 고를 수 있고, 설치가 아닌 남은 폴더는 선택할 수 없습니다. |
 
 `.unitypackage` 내보내기만 사용한다면 WARUDO SDK 없이 도구를 설치할 수 있습니다.
 
@@ -134,6 +134,8 @@ SDK가 있는 프로젝트에서도 모드 빌드 설정이 없으면 `.warudo` 
 - **VRChat 전용 컴포넌트 빼고 굽기**는 빌드용 복사본의 VRChat 전용 요소를 정리하는 옵션입니다. 원본 프리팹은 보존합니다. WARUDO 물리를 자동으로 설정하는 옵션은 아닙니다.
 - 외부 DLL, 동적 로딩, 모든 타사 플러그인이 자동으로 호환되는 것은 아닙니다. 오류가 나면 해당 모듈의 WARUDO 지원을 확인하세요.
 
+**변경된 것만 고르기**: 목록 오른쪽 위 메뉴의 **변경된 프리팹만 선택**은 마지막 성공 빌드 이후 프리팹이나 그것이 쓰는 에셋이 바뀐 항목, 아직 성공한 빌드가 없는 항목, 결과 파일이 없어진 항목, 모드 버전·작성자·출력 폴더가 그 빌드 때와 달라진 항목만 고릅니다. 이 버전 이전에 만든 기록에는 비교값이 없어 바뀐 것으로 취급합니다. 진행 표시줄에서 취소할 수 있고, 상태 줄에 고른 개수와 그대로라서 고르지 않은 개수가 나옵니다.
+
 ### 사전 점검·진행·중단
 
 빨간 차단 항목은 해결해야 빌드를 시작할 수 있습니다. 노란 경고는 내용 확인 후 진행 가능한 경우가 있습니다. 안내를 펼치거나 툴팁을 읽어 원인을 확인하세요.
@@ -186,6 +188,8 @@ SDK가 있는 프로젝트에서도 모드 빌드 설정이 없으면 `.warudo` 
 
 `루트`로 표시된 선택 프리팹은 필수 포함 항목이라 해제할 수 없습니다. 검색은 보이는 목록을 좁히는 기능입니다. 목록 일부만 보고 판단하지 말고 포함 수와 대상 프리팹 수를 확인하세요.
 
+내보내기 전에 저장하지 않은 에셋 변경(머티리얼, ScriptableObject 등)을 한 번 저장합니다. Prefab 모드에서 열려 있는 프리팹은 저장되지 않으니 먼저 저장하세요. `Packages/`의 임베디드·로컬 패키지에 있는 에셋은 패키지에 담을 수 없어, 결과 줄에 이름이 경고로 표시됩니다.
+
 ### 재배포 주의 안내
 
 ![주의 안내 펼침](Documentation/images/04-package-caution.png)
@@ -202,7 +206,9 @@ SDK가 있는 프로젝트에서도 모드 빌드 설정이 없으면 `.warudo` 
 
 **폴더 경로 설정**을 펼쳐 Prop·Character·Environment 폴더를 지정하고 새로고침합니다. 종류와 검색으로 목록을 좁힐 수 있습니다.
 
-파일을 찾았다는 것과 빌드 이력에 연결됐다는 것은 별개입니다. 외부에서 만든 파일이나 복사·이동한 파일은 이력과 연결되지 않을 수 있습니다. 연결된 소스가 있는 항목만 재빌드할 수 있습니다.
+파일을 찾았다는 것과 빌드 이력에 연결됐다는 것은 별개입니다. 외부에서 만든 파일이나 복사·이동한 파일은 이력과 연결되지 않을 수 있습니다. 연결된 소스가 있는 항목만 재빌드할 수 있습니다. 연결은 출력 파일 경로를 먼저 보고, 없으면 같은 이름·같은 종류의 성공한 기록을 씁니다.
+
+WARUDO의 `Warudo_Data/StreamingAssets` 폴더 안 `.warudo` 파일은 WARUDO 자체 로그(`Player.log`)를 읽어 "WARUDO가 HH:mm에 열었음" 또는 "이 빌드 이후 열리지 않음"을 보여 줍니다(행이 넓을 때 열로, 좁으면 툴팁으로). 열렸다는 기록은 정황일 뿐 모드가 제대로 동작한다는 보증이 아닙니다. 열린 직후 예외가 기록되면 개수가 경고로 나오고 행 메뉴에서 로그 파일을 볼 수 있습니다.
 
 폴더 열기·경로 복사로 실제 위치를 확인하세요. 삭제 기능은 실제 모드 파일을 대상으로 하므로 선택한 파일 이름과 경로를 확인한 뒤 사용합니다.
 
@@ -215,6 +221,10 @@ SDK가 있는 프로젝트에서도 모드 빌드 설정이 없으면 `.warudo` 
 행 메뉴에서는 재빌드, 출력 폴더 열기, 경로 복사, 로그 보기 등을 사용할 수 있습니다. 재빌드는 대상을 메인 빌드 탭에 준비한 뒤 다시 빌드 버튼으로 시작하는 흐름입니다. 설정이 다른 요청은 별도 묶음으로 다룰 수 있으므로 안내를 읽어 주세요.
 
 **파일 없음**은 새로고침 시 결과 파일을 찾지 못했다는 표시입니다. 이력의 성공 기록이 있어도 파일이 이동·삭제됐다면 현재 파일은 없을 수 있습니다. 반대로 파일이 있어도 실제 WARUDO에서 정상 동작한다는 확인은 별도로 필요합니다.
+
+**용량 변화와 구성**: 성공 기록의 용량 옆에 같은 출력 파일(경로가 다르면 같은 프리팹·종류)의 직전 성공 빌드와의 차이가 `+12.4 MB`처럼 표시됩니다. 행 메뉴의 **용량 구성 보기**는 프리팹이 쓰는 텍스처·메시·애니메이션·오디오 중 큰 것 20개를 보여 주며, 소스 에셋 기준의 추정치라서 .warudo 안의 압축된 크기와는 같지 않습니다.
+
+**이전 출력 백업**: 이력 아래 **이력 정리 · 삭제**를 펼치면 같은 이름의 모드를 덮어쓰기 전에 Library에 복사해 둔 이전 파일의 개수와 용량이 보입니다. 빌드가 실패하거나 중단되면 남을 수 있습니다. **백업 폴더 열기**, 백업별 **되돌리기**(원래 위치에 이미 파일이 있으면 휴지통으로 보낸 뒤 복사), **백업 정리**(30일 이전 또는 전부, 휴지통으로 이동)를 쓸 수 있고 빌드 중에는 막힙니다. 원래 위치 기록이 없는 오래된 백업은 "원본 위치 모름"으로 표시되며 폴더에서 직접 옮겨야 합니다.
 
 **실패만 재빌드**는 중복을 줄여 최신 실패 대상을 준비합니다. 기록을 보관하려면 CSV 내보내기를 사용하세요. 이력 기록 삭제와 실제 `.warudo` 파일 삭제는 다른 작업입니다.
 
@@ -308,7 +318,7 @@ Live Test, avatar rigging, automatic shader conversion and physics setup are not
 
 ## Requirements and installation
 
-Use a Windows PC and Unity **2021.3.45f2**. Building `.warudo` requires the separately installed WARUDO Mod Tool SDK and compatible content. WARUDO is needed to load and test outputs. Auto script mode builds also need WARUDO on the same PC (Steam auto-detect, the output path, or a set WARUDO folder). Unity package export works without the SDK.
+Use a Windows PC and Unity **2021.3.45f2**. Building `.warudo` requires the separately installed WARUDO Mod Tool SDK and compatible content. WARUDO is needed to load and test outputs. Auto script mode builds also need WARUDO on the same PC (Steam auto-detect, the output path, or a set WARUDO folder). The "WARUDO in use" line on the Build tab shows which folder is used and where it came from. With several Steam libraries, or a leftover folder that WARUDO left behind when it moved, [Choose WARUDO] lists every candidate; a leftover without Warudo_Data/Managed cannot be chosen. Unity package export works without the SDK.
 
 The tested SDK baseline is **0.14.3.10**. Other versions should be tried in a separate project. See the [official SDK installation guide](https://docs.warudo.app/docs/modding/sdk-installation). In **Player → Other Settings**, select **.NET Framework** API Compatibility Level and disable **Assembly Version Validation**. Wait until SDK import finishes without red Console errors.
 
@@ -376,6 +386,8 @@ Advanced settings include description, manual script folders and leaving out VRC
 - Leaving out VRChat-only components cleans the build copy and preserves the original; it does not set up WARUDO physics.
 - Arbitrary DLLs, dynamic loading and third-party plugins are not automatically made compatible.
 
+**Select only what changed**: **Select changed** in the list menu at the top right selects the listed prefabs that changed since their last successful build, have no successful build yet, whose output file is gone, or whose mod version, author or output folder now differ from that build. A prefab counts as changed when it or any asset it uses differs. Records made before this version carry no comparison value and count as changed. A progress bar can cancel the check, and the status line says how many were selected and how many were left as unchanged.
+
 ### Preflight, progress and cancellation
 
 Resolve red blockers before starting. Some yellow warnings allow a build after you inspect them. Expand notices or read tooltips for their reasons.
@@ -428,6 +440,8 @@ Disabled menu? Check Hierarchy selection, Play Mode and other active builds. A P
 
 Selected prefabs marked **root** are mandatory. Search only changes what is visible; also check total included and target counts.
 
+Before exporting, unsaved asset changes (materials, ScriptableObjects and the like) are saved once. A prefab open in Prefab Mode is not saved by this, so save it first. Assets in embedded or local packages under `Packages/` cannot go into the package; the result line names them as a warning.
+
 ### Redistribution cautions
 
 ![Caution details](Documentation/images/04-package-caution.png)
@@ -444,7 +458,7 @@ Code outside script folders, shaders and DLLs can be excluded by default. Open *
 
 Expand folder-path settings, configure Prop/Character/Environment folders and refresh. Filter by type or search.
 
-Finding a file and linking it to history are separate. External, copied or moved files can be untracked; rebuilding requires a linked source. Open-folder and copy-path actions show the real location. Library deletion acts on actual files, so verify targets first.
+Finding a file and linking it to history are separate. External, copied or moved files can be untracked; rebuilding requires a linked source. A file is linked by its output path first, otherwise by a successful record of the same name and type. For a `.warudo` file inside WARUDO's `Warudo_Data/StreamingAssets` folder the row also shows what WARUDO's own log (`Player.log`) says: "opened by WARUDO at HH:mm" or "not opened since this build" (a column on wide rows, the tooltip on narrow ones). An open is evidence only, not a guarantee that the mod works. Exceptions logged right after the open show as a warning count, and the row menu shows the log file. Open-folder and copy-path actions show the real location. Library deletion acts on actual files, so verify targets first.
 
 ### History: previous operations
 
@@ -453,6 +467,10 @@ Finding a file and linking it to history are separate. External, copied or moved
 Filter records by type, state or search, and group by date, preset or a flat list. Row actions include rebuild preparation, open output folder, copy path and view log. Prepared rebuilds start from the main Build tab; settings differences may create separate groups.
 
 **Missing** means refresh could not locate an old output. Success history does not prove that a file still exists or that it runs correctly in WARUDO.
+
+**Size change and breakdown**: next to the size of a successful record, the History tab shows the difference to the previous successful build of the same output file (or of the same prefab and type when the path differs), such as `+12.4 MB`. **Size breakdown** in the row menu lists the 20 largest textures, meshes, animation and audio clips the prefab depends on. It is an estimate from the source assets and does not equal the compressed size inside the .warudo.
+
+**Previous output backups**: open **Manage and delete history** below the list to see the count and size of the previous files that Mod Mate copies under Library before a build replaces a mod of the same name. A failed or interrupted build can leave them behind. **Open folder**, **Restore** per backup (a file already at the original path goes to the Recycle Bin first, then the backup is copied back) and **Clean up** (older than 30 days, or all, to the Recycle Bin) are available and are refused while a build runs. An older backup without a record of its original path is listed as origin unknown and has to be moved by hand.
 
 Failed-rebuild preparation reduces duplicates. Use CSV export to retain records. Deleting a history record and deleting a mod file are different actions.
 
@@ -542,7 +560,7 @@ Live Test、自動リギング、シェーダーの自動変換、物理設定�
 
 ## 準備とインストール
 
-Windows PC と Unity **2021.3.45f2** が検証済み環境です。`.warudo` の作成には別途 WARUDO Mod Tool SDK と対応アセットが必要です。出力の動作確認には WARUDO を使用します。自動スクリプトモードのビルドにも同じ PC 上の WARUDO が必要です（Steam の自動検出、出力先、または指定した WARUDO フォルダ）。Unity パッケージの書き出しだけなら SDK は不要です。
+Windows PC と Unity **2021.3.45f2** が検証済み環境です。`.warudo` の作成には別途 WARUDO Mod Tool SDK と対応アセットが必要です。出力の動作確認には WARUDO を使用します。自動スクリプトモードのビルドにも同じ PC 上の WARUDO が必要です（Steam の自動検出、出力先、または指定した WARUDO フォルダ）。ビルド画面の「使用中の WARUDO」行に、使用しているフォルダとその出所が表示されます。Steam ライブラリが複数ある場合や、WARUDO を移した後に残ったフォルダがある場合は、[WARUDO を選択] で使う WARUDO を選べます。Warudo_Data/Managed のない残りフォルダは選べません。Unity パッケージの書き出しだけなら SDK は不要です。
 
 SDK の検証基準は **0.14.3.10** です。別バージョンは別のプロジェクトで先に試してください。[公式 SDK インストール手順](https://docs.warudo.app/docs/modding/sdk-installation)を参照し、**Player → Other Settings** の API Compatibility Level を **.NET Framework**、Assembly Version Validation を **オフ**にします。SDK のインポート後、赤いコンパイルエラーがないことを確認してください。
 
@@ -612,6 +630,8 @@ SDK があっても MOD のビルド設定が未作成の場合があります�
 - VRChat 専用コンポーネントの除外はビルド用コピーを整理します。原本は保ちますが、WARUDO の物理設定は作りません。
 - 外部 DLL、動的ロード、任意のサードパーティープラグインの互換性は自動保証されません。
 
+**変更されたものだけ選ぶ**: 一覧右上のメニューの **変更されたものだけ選択** は、前回の成功ビルド以降にプレハブや使用アセットが変わったもの、成功ビルドがまだないもの、出力ファイルがなくなったもの、MOD のバージョン・作者・出力フォルダがそのビルド時と変わったものだけを選びます。このバージョンより前の記録には比較値がないため、変更ありとして扱います。進行バーでキャンセルでき、ステータス行に選んだ数と変更なしで選ばなかった数が表示されます。
+
 ### 事前確認・進行・中断
 
 赤い停止項目を解決してから開始します。黄色い警告は内容確認後に進められる場合があります。説明やツールチップで原因を確認してください。
@@ -664,6 +684,8 @@ SDK があっても MOD のビルド設定が未作成の場合があります�
 
 `ルート` のプリファブは必須で解除できません。検索は表示だけを絞るため、全体の含む数と対象数も確認してください。
 
+書き出し前に、未保存のアセット変更(マテリアルや ScriptableObject など)を一度保存します。プレハブモードで開いているプレハブは保存されないため、先に保存してください。`Packages/` 内の埋め込み・ローカルパッケージのアセットはパッケージに入れられず、結果行に警告として名前が出ます。
+
 ### 再配布の注意
 
 ![注意の詳細](Documentation/images/04-package-caution.png)
@@ -680,7 +702,7 @@ SDK があっても MOD のビルド設定が未作成の場合があります�
 
 フォルダーパス設定を開き、Prop・Character・Environment の場所を設定して更新します。種類と検索で絞り込めます。
 
-ファイル発見と履歴への関連付けは別です。外部制作、コピー、移動したファイルは未追跡になる場合があります。再ビルドには関連付いたソースが必要です。フォルダーを開く・パスをコピーで位置を確認します。削除は実ファイルが対象なので、名前とパスを先に確認してください。
+ファイル発見と履歴への関連付けは別です。外部制作、コピー、移動したファイルは未追跡になる場合があります。再ビルドには関連付いたソースが必要です。関連付けは出力ファイルのパスを先に見て、なければ同じ名前・同じ種類の成功した記録を使います。WARUDO の `Warudo_Data/StreamingAssets` 内の `.warudo` は、WARUDO 自身のログ(`Player.log`)から「WARUDO が HH:mm に開きました」または「このビルド以降は開かれていません」を表示します(広い行は列、狭い行はツールチップ)。開かれた記録は状況証拠で、モッドが動作する保証ではありません。開いた直後の例外は警告の件数で表示され、行メニューでログを表示できます。フォルダーを開く・パスをコピーで位置を確認します。削除は実ファイルが対象なので、名前とパスを先に確認してください。
 
 ### ビルド履歴: 過去の操作
 
@@ -689,6 +711,10 @@ SDK があっても MOD のビルド設定が未作成の場合があります�
 種類・状態・検索で絞り、日付別・プリセット別・平面の表示を選べます。行メニューから再ビルドの準備、出力先を開く、パスをコピー、ログ確認などを行います。準備後はビルドタブから開始します。設定が異なる要求は別グループになる場合があるため説明を読んでください。
 
 **ファイルなし**は更新時に過去の出力を見つけられなかった表示です。成功履歴だけで現在のファイル存在や WARUDO 動作は証明されません。
+
+**容量の変化と内訳**: 成功記録の容量の横に、同じ出力ファイル(パスが違う場合は同じプレハブ・タイプ)の前回成功ビルドとの差が `+12.4 MB` のように表示されます。行メニューの **容量の内訳** は、プレハブが使うテクスチャ・メッシュ・アニメーション・オーディオのうち大きい 20 個を表示します。ソースアセットからの推定値で、.warudo 内の圧縮後のサイズとは一致しません。
+
+**以前の出力バックアップ**: 履歴の下の **履歴の整理・削除** を開くと、同名の MOD を上書きする前に Library へコピーした以前のファイルの数と容量が表示されます。ビルドが失敗または中断すると残ることがあります。**フォルダを開く**、バックアップごとの **元に戻す**(元の場所に既にファイルがあればごみ箱へ移してからコピー)、**バックアップを整理**(30 日より前またはすべて、ごみ箱へ移動)を使え、ビルド中は拒否されます。元の場所の記録がない古いバックアップは「元の場所は不明」と表示され、手動で移す必要があります。
 
 失敗対象の再ビルド準備は重複を減らします。保存には CSV 書き出しを使えます。履歴削除と MOD ファイル削除は異なる操作です。
 

@@ -538,7 +538,8 @@ namespace StudioRaming.WarudoBatchBuilder
             public const float ColTime = 76f;
             public const float ColTimeStep = 78f;
             public const float ColSize = 60f;
-            public const float ColSizeStep = 62f;
+            public const float ColSizeDelta = 70f;
+            public const float ColSizeStep = 62f + ColSizeDelta;
             public const float ColDuration = 50f;
             public const float ColDurationStep = 52f;
             public const float ColAuthor = 86f;

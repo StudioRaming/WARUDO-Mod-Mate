@@ -112,6 +112,7 @@ namespace StudioRaming.WarudoBatchBuilder
                 }
 
                 EditorGUILayout.EndHorizontal();
+                DrawBackupsPanel();
             }
 
             GUILayout.Space(WbbSize.SpaceHair);
@@ -172,6 +173,13 @@ namespace StudioRaming.WarudoBatchBuilder
                 EditorGUIUtility.systemCopyBuffer = path;
                 WbbUtil.Log(L("History.CopyDone", path));
             });
+            if (!string.IsNullOrEmpty(record.prefabPath) && !string.IsNullOrEmpty(AssetDatabase.AssetPathToGUID(record.prefabPath)))
+                menu.AddItem(LC("History.SizeBreakdown"), false, delegate
+                {
+                    WbbSizeBreakdownWindow.Open(record.prefabPath, record.modName);
+                });
+            else
+                menu.AddDisabledItem(LC("History.SizeBreakdown"));
             menu.AddSeparator("");
             if (target.hasFixups)
             {
@@ -351,6 +359,25 @@ namespace StudioRaming.WarudoBatchBuilder
             {
                 pendingRebuildFailed = false;
                 RebuildFailedOnly();
+            }
+
+            if (pendingBackupOpen)
+            {
+                pendingBackupOpen = false;
+                OpenBackupFolder();
+            }
+
+            if (!string.IsNullOrEmpty(pendingBackupRestore))
+            {
+                string path = pendingBackupRestore;
+                pendingBackupRestore = "";
+                RestoreBackup(path);
+            }
+
+            if (pendingBackupCleanup)
+            {
+                pendingBackupCleanup = false;
+                CleanupBackups();
             }
 
             if (pendingCleanOld)

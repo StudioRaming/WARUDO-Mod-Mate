@@ -33,6 +33,8 @@ namespace StudioRaming.WarudoBatchBuilder
             currentModName = WbbUtil.SanitizeModName(rawName);
             outputFilePath = WbbUtil.Combine(outputDirectory, currentModName + WbbUtil.ModExtension);
             sourceSignature = item.disposableCopy ? "" : WbbUtil.SourceSignature(originalPrefabPath);
+            // Taken before the build touches anything, so it describes the sources this output is made from.
+            contentSignature = item.disposableCopy || !File.Exists(WbbUtil.ToAbsolutePath(originalPrefabPath)) ? "" : WbbContentSignature.Compute(originalPrefabPath);
             item.status = WbbBuildStatus.Running;
             item.message = "";
             if (string.IsNullOrEmpty(originalPrefabPath) || !File.Exists(WbbUtil.ToAbsolutePath(originalPrefabPath)))

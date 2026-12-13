@@ -7,7 +7,9 @@ namespace StudioRaming.WarudoBatchBuilder
 {
     public static partial class WbbPackageExporter
     {
-        public static List<WbbPackageAsset> CollectDependencies(IList<string> rootPrefabPaths)
+        // outsideAssets (optional) receives the dependencies a .unitypackage cannot carry because they live in an
+        // embedded or local package under Packages/; the package would silently lack them.
+        public static List<WbbPackageAsset> CollectDependencies(IList<string> rootPrefabPaths, ICollection<string> outsideAssets = null)
         {
             var result = new List<WbbPackageAsset>();
             if (rootPrefabPaths == null || rootPrefabPaths.Count == 0)
@@ -38,9 +40,9 @@ namespace StudioRaming.WarudoBatchBuilder
 
                 if (dependencies == null)
                     continue;
-                Add(byGuid, rootPath, roots);
+                Add(byGuid, rootPath, roots, outsideAssets);
                 for (int i = 0; i < dependencies.Length; i++)
-                    Add(byGuid, dependencies[i], roots);
+                    Add(byGuid, dependencies[i], roots, outsideAssets);
             }
 
             result.AddRange(byGuid.Values);
@@ -49,11 +51,16 @@ namespace StudioRaming.WarudoBatchBuilder
             return result;
         }
 
-        private static void Add(Dictionary<string, WbbPackageAsset> byGuid, string rawPath, HashSet<string> roots)
+        private static void Add(Dictionary<string, WbbPackageAsset> byGuid, string rawPath, HashSet<string> roots, ICollection<string> outsideAssets)
         {
             string path = WbbUtil.NormalizePath(rawPath);
             if (!IsPackable(path))
+            {
+                if (outsideAssets != null && IsLocalPackageAsset(path))
+                    outsideAssets.Add(path);
                 return;
+            }
+
             string guid = AssetDatabase.AssetPathToGUID(path);
             if (string.IsNullOrEmpty(guid))
                 return;
@@ -76,6 +83,27 @@ namespace StudioRaming.WarudoBatchBuilder
                 sizeBytes = FileSizeOf(path),
                 isRoot = isRoot,
             };
+        }
+
+        // Registry, git and built-in packages are installed again by the receiver's Package Manager, so only content that
+        // exists nowhere else counts: embedded and local packages. An unknown package source counts, the safe side.
+        private static bool IsLocalPackageAsset(string path)
+        {
+            if (string.IsNullOrEmpty(path) || !path.StartsWith("Packages/", StringComparison.Ordinal))
+                return false;
+            if (path.EndsWith(".meta", StringComparison.OrdinalIgnoreCase))
+                return false;
+            try
+            {
+                var info = UnityEditor.PackageManager.PackageInfo.FindForAssetPath(path);
+                if (info == null)
+                    return true;
+                return info.source == UnityEditor.PackageManager.PackageSource.Embedded || info.source == UnityEditor.PackageManager.PackageSource.Local || info.source == UnityEditor.PackageManager.PackageSource.LocalTarball;
+            }
+            catch
+            {
+                return true;
+            }
         }
 
         public static bool IsPackable(string assetPath)

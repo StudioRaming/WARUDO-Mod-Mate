@@ -52,6 +52,9 @@ namespace StudioRaming.WarudoBatchBuilder
             public string authorText = "";
             public string durationText = "";
             public string sizeText = "";
+            // Size change against the previous success of the same output (WbbSizeRule); set when the rows are built, not per redraw.
+            public long? sizeDelta;
+            public string sizeDeltaText = "";
             public string timeText = "";
             public string statusText = "";
             public WbbTone statusTone;

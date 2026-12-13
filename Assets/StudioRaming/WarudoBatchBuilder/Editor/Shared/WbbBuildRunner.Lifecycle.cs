@@ -418,6 +418,8 @@ namespace StudioRaming.WarudoBatchBuilder
             entry.jobId = job != null ? job.id : "";
             entry.jobName = job != null ? job.name : "";
             entry.sourceSignature = fromScene ? "" : sourceSignature;
+            // Only a successful build vouches for its sources; a failed one must never make the prefab look up to date.
+            entry.contentSignature = fromScene || item.status != WbbBuildStatus.Success ? "" : contentSignature;
             entry.sourceObjectId = item.sourceObjectId == null ? "" : item.sourceObjectId;
             entry.sourceScenePath = item.sourceScenePath == null ? "" : item.sourceScenePath;
             entry.sourceHierarchyPath = item.sourceHierarchyPath == null ? "" : item.sourceHierarchyPath;

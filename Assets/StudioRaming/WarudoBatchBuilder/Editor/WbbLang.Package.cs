@@ -781,6 +781,15 @@ namespace StudioRaming.WarudoBatchBuilder
                 }
             },
             {
+                "Package.ResultOutside",
+                new[]
+                {
+                    "{0}개 에셋은 Packages 폴더의 로컬 패키지에 있어 포함되지 않았습니다: {1} (전체 목록은 콘솔)",
+                    "{0} asset(s) live in an embedded or local package under Packages and are not included: {1} (full list in the Console)",
+                    "{0} 件のアセットは Packages フォルダ内のローカルパッケージにあるため含まれていません: {1}(全件はコンソール)"
+                }
+            },
+            {
                 "Package.ResultOk",
                 new[]
                 {

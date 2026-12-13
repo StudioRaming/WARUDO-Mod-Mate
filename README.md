@@ -204,6 +204,22 @@ Filter records by type, state or search, and group by date, preset or a flat lis
 
 Failed-rebuild preparation reduces duplicates. Use CSV export to retain records. Deleting a history record and deleting a mod file are different actions.
 
+## Automation
+
+Scripts and agents can start a batch through `WbbAutomation` (Editor assembly, no window interaction). It uses the Build tab's saved settings (version, author, output folder) and returns at once; the build runs on the editor's update loop.
+
+```csharp
+var request = new WbbAutomationRequest { prefabPaths = new[] { "Assets/Props/A.prefab" }, exportType = WbbExportType.Prop, requestId = "nightly-01" };
+string receiptPath, error;
+if (!WbbAutomation.Start(request, out receiptPath, out error))
+    throw new System.Exception(error); // refused: a build is running, a bad path or id, the prefab index is scanning
+// later, from any script: poll WbbAutomation.State (Preparing, Running, Finished, Failed) and WbbAutomation.LastError
+// the receipt at receiptPath is JSON: state, error, warudoStreamingAssets, warudoSource and per item status, message,
+// outputFilePath, outputSizeBytes, sha256, durationSec. It is final once state is Finished or Failed.
+```
+
+Finished means the batch ran to its end (read each item's `status`); Failed means it did not start or was stopped. A script reload during a build stops the batch and ends the receipt as Failed. The receipt lives in `Library/StudioRaming/WarudoBatchBuilder/Receipts/`. There is no per-request output folder; set it on the Build tab beforehand.
+
 ## Troubleshooting
 
 | Symptom | Check and action |
