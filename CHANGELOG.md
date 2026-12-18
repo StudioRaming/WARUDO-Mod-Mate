@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.3 (unreleased)
 
 Fixes
 
@@ -32,6 +32,8 @@ Fixes
 - A file in the Mod list tab is matched to its build history by output path. It was matched by mod name alone, across all types and statuses, so a Prop and a Character of the same name showed each other's author and version, and a newest record that Failed made the file show the failed build's data and "Rebuild" rerun it. The record whose output file is this file is used first (the newest successful one, otherwise the newest of any status), then a successful record of the same name and type; any other file counts as untracked.
 
 Changes
+
+- Quick iteration: after a build overwrites a Prop of the same name that has no runtime scripts, and the file is in the `Props` folder of the WARUDO install, the result area and the Quick Build notification say that a running WARUDO reloads it by itself, usually within 15 seconds. The READMEs have a Quick iteration section on that loop.
 
 - The Build tab shows WARUDO's render pipeline next to the project badge, read from the URP/NiloToon Enabled option in WARUDO's plugin data. A mismatch between the two shows a warning line and warning badges; the build is not blocked. "Copy environment info for support" in the ? menu includes the WARUDO pipeline as well.
 
