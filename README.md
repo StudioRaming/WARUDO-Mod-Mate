@@ -40,7 +40,7 @@ Live Test, avatar rigging, automatic shader conversion and physics setup are not
 
 ## Requirements and installation
 
-Use a Windows PC and Unity **2021.3.45f2**. Building `.warudo` requires the separately installed WARUDO Mod Tool SDK and compatible content. WARUDO is needed to load and test outputs. Auto script mode builds also need WARUDO on the same PC (Steam auto-detect, the output path, or a set WARUDO folder). Unity package export works without the SDK.
+Use a Windows PC and Unity **2021.3.45f2**. Building `.warudo` requires the separately installed WARUDO Mod Tool SDK and compatible content. WARUDO is needed to load and test outputs. Auto script mode builds also need WARUDO on the same PC (Steam auto-detect, the output path, or a set WARUDO folder). The "WARUDO in use" line on the Build tab shows which folder is used and where it came from. With several Steam libraries, or a leftover folder that WARUDO left behind when it moved, [Choose WARUDO] lists every candidate; a leftover without Warudo_Data/Managed cannot be chosen. Unity package export works without the SDK.
 
 The tested SDK baseline is **0.14.3.10**. Other versions should be tried in a separate project. See the [official SDK installation guide](https://docs.warudo.app/docs/modding/sdk-installation). In **Player → Other Settings**, select **.NET Framework** API Compatibility Level and disable **Assembly Version Validation**. Wait until SDK import finishes without red Console errors.
 
@@ -84,13 +84,14 @@ A successful result is a `.warudo` file and success record. Load it in WARUDO af
 
 ### Folders and selection
 
-Choose a folder, narrow the list with search and tick targets. List/grid views, sorting and group expansion help with larger lists. If something is missing, check folder scope, search, hidden items and index progress, then refresh. Dimmed entries are distinguished from normal working targets. Check the final selection count and output names.
+Choose a folder, narrow the list with search and tick targets. List/grid views, sorting and group expansion help with larger lists. If something is missing, check folder scope, search, hidden items and index progress, then refresh. Dimmed entries are distinguished from normal working targets. Check the final selection count and output names. **Select changed** in the list menu ticks only prefabs that changed since their last successful build, prefabs never built successfully, and prefabs whose output file is gone. A different mod version, author or output folder than at that build also counts. Records made before 0.1.3 have nothing to compare, so they count as changed.
 
 | Control | What to check |
 | --- | --- |
 | Mod type | Prop or prepared Character; Environment prefab builds are unsupported |
 | Mod version / Author | Metadata for your output mod |
 | Output path | Where files are written; paths from another project may remain |
+| WARUDO in use | The WARUDO folder the build uses and where it came from (from the output folder, WARUDO folder setting, or found through Steam). [Choose WARUDO] lists the WARUDO installs found in the Steam libraries and saves your pick as this project's WARUDO folder setting. A folder marked "leftover folder, not an install" has no Warudo_Data/Managed, so it cannot be chosen. |
 | Folder name / date options | Affect final names shown in the list |
 | Overwrite same name | Update an existing file, with backup and failed-build restoration |
 | Built-in / URP badge | Current Unity pipeline; match WARUDO's setting. A second badge shows WARUDO's value (its URP/NiloToon Enabled option), and a mismatch is flagged as a warning without blocking the build |
@@ -176,6 +177,8 @@ When such a build succeeds (a Prop without scripts that overwrote the same name)
 
 Selected prefabs marked **root** are mandatory. Search only changes what is visible; also check total included and target counts.
 
+
+Before exporting, unsaved asset changes (materials, ScriptableObjects and the like) are saved once. A prefab open in Prefab Mode is not saved by this, so save it first. Assets in embedded or local packages under `Packages/` cannot go into the package; the result line names them as a warning.
 ### Redistribution cautions
 
 ![Caution details](Assets/StudioRaming/WarudoBatchBuilder/Documentation/images/04-package-caution.png)
@@ -192,7 +195,7 @@ Code outside script folders, shaders and DLLs can be excluded by default. Open *
 
 Expand folder-path settings, configure Prop/Character/Environment folders and refresh. Filter by type or search.
 
-Finding a file and linking it to history are separate. External, copied or moved files can be untracked; rebuilding requires a linked source. Open-folder and copy-path actions show the real location. Library deletion acts on actual files, so verify targets first.
+Finding a file and linking it to history are separate. External, copied or moved files can be untracked; rebuilding requires a linked source. A file is linked by its output path first, otherwise by a successful record of the same name and type. A `.warudo` file inside WARUDO's `Warudo_Data/StreamingAssets` can show a hint read from `Player.log`. On WARUDO 0.15.3 it can say "not opened since this build" for a mod that is loaded, so do not use it as proof; check in WARUDO. Open-folder and copy-path actions show the real location. Library deletion acts on actual files, so verify targets first.
 
 ### History: previous operations
 
@@ -201,6 +204,10 @@ Finding a file and linking it to history are separate. External, copied or moved
 Filter records by type, state or search, and group by date, preset or a flat list. Row actions include rebuild preparation, open output folder, copy path and view log. Prepared rebuilds start from the main Build tab; settings differences may create separate groups.
 
 **File missing** means refresh could not locate an old output. Success history does not prove that a file still exists or that it runs correctly in WARUDO.
+
+**Size change and breakdown**: next to the size of a successful record, History shows the difference to the previous successful build of the same output file, such as `+12.4 MB`. **Size breakdown** in the row menu lists the 20 largest assets the prefab uses. It is an estimate from the source assets, not the compressed size inside the .warudo.
+
+**Previous output backups**: open **Manage and delete history** below the list to see the previous files Mod Mate copied under Library before replacing a mod of the same name. **Open folder**, **Restore** and **Clean up** are there, and are refused while a build runs. A backup without a record of its original path has to be moved by hand.
 
 Failed-rebuild preparation reduces duplicates. Use CSV export to retain records. Deleting a history record and deleting a mod file are different actions.
 
@@ -219,6 +226,8 @@ if (!WbbAutomation.Start(request, out receiptPath, out error))
 ```
 
 Finished means the batch ran to its end (read each item's `status`); Failed means it did not start or was stopped. A script reload during a build stops the batch and ends the receipt as Failed. The receipt lives in `Library/StudioRaming/WarudoBatchBuilder/Receipts/`. There is no per-request output folder; set it on the Build tab beforehand.
+
+Limit: it needs a normal editor window. In a `-batchmode` editor the prefab index never updates, so `Start` answers that the index is still scanning, or `State` stays `Preparing`.
 
 ## Troubleshooting
 

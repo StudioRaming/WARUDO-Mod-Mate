@@ -26,8 +26,9 @@
 7. [씬 오브젝트 빠른 빌드](#씬-오브젝트-빠른-빌드)
 8. [unitypackage로 내보내기](#unitypackage로-내보내기)
 9. [모드 목록과 빌드 이력](#모드-목록과-빌드-이력)
-10. [문제가 생겼을 때](#문제가-생겼을-때)
-11. [업데이트·문의·라이선스](#업데이트문의라이선스)
+10. [자동화](#자동화)
+11. [문제가 생겼을 때](#문제가-생겼을-때)
+12. [업데이트·문의·라이선스](#업데이트문의라이선스)
 
 ## 무엇을 할 수 있나요?
 
@@ -117,6 +118,7 @@ SDK가 있는 프로젝트에서도 모드 빌드 설정이 없으면 `.warudo` 
 | 모드 버전 | 만드는 모드의 버전입니다. 툴 버전과 별개입니다. |
 | 제작자 | 모드에 기록할 제작자 이름입니다. |
 | 출력 경로 | 결과가 저장될 폴더입니다. 다른 프로젝트에서 사용한 경로가 남을 수 있으므로 매번 확인하세요. |
+| 사용 중인 WARUDO | 빌드가 쓰는 WARUDO 폴더와 그 출처(출력 폴더 기준 / WARUDO 폴더 설정 / Steam 자동 검색)입니다. [WARUDO 선택]은 Steam 라이브러리에서 찾은 WARUDO를 보여 주고, 고른 것은 이 프로젝트의 WARUDO 폴더 설정에 저장됩니다. "남은 폴더, 설치 아님"으로 표시된 폴더는 Warudo_Data/Managed가 없어서 선택할 수 없습니다. |
 | 폴더 이름 쓰기 / 날짜 붙이기 | 최종 파일 이름에 영향을 줍니다. 목록에서 결과 이름을 확인합니다. |
 | 같은 이름 덮어쓰기 | 기존 결과를 갱신할 때 사용합니다. 빌드 전 기존 출력 백업과 실패 시 복원이 적용됩니다. |
 | Built-in / URP 표시 | 현재 Unity 프로젝트의 렌더 파이프라인입니다. WARUDO의 설정과 맞춰야 합니다. 옆의 WARUDO 배지는 WARUDO 값(URP/NiloToon 활성화됨)을 보여 주고, 다르면 경고로 표시합니다. 빌드는 막지 않습니다. |
@@ -208,7 +210,7 @@ SDK가 있는 프로젝트에서도 모드 빌드 설정이 없으면 `.warudo` 
 
 파일을 찾았다는 것과 빌드 이력에 연결됐다는 것은 별개입니다. 외부에서 만든 파일이나 복사·이동한 파일은 이력과 연결되지 않을 수 있습니다. 연결된 소스가 있는 항목만 재빌드할 수 있습니다. 연결은 출력 파일 경로를 먼저 보고, 없으면 같은 이름·같은 종류의 성공한 기록을 씁니다.
 
-WARUDO의 `Warudo_Data/StreamingAssets` 폴더 안 `.warudo` 파일은 WARUDO 자체 로그(`Player.log`)를 읽어 "WARUDO가 HH:mm에 열었음" 또는 "이 빌드 이후 열리지 않음"을 보여 줍니다(행이 넓을 때 열로, 좁으면 툴팁으로). 열렸다는 기록은 정황일 뿐 모드가 제대로 동작한다는 보증이 아닙니다. 열린 직후 예외가 기록되면 개수가 경고로 나오고 행 메뉴에서 로그 파일을 볼 수 있습니다.
+WARUDO의 `Warudo_Data/StreamingAssets` 폴더 안 `.warudo` 행에는 WARUDO 자체 로그(`Player.log`)에서 읽은 참고 표시("WARUDO가 HH:mm에 열었음" 또는 "이 빌드 이후 열리지 않음")가 나올 수 있습니다(행이 넓을 때 열로, 좁으면 툴팁으로). 이 표시로 WARUDO가 모드를 불러왔는지 판단하지 마세요. WARUDO 0.15.3은 모드를 불러올 때 파일 이름을 로그에 남기지 않아서, 실제로 불러와 잘 동작하는 모드에도 "이 빌드 이후 열리지 않음"이 나올 수 있고, "WARUDO가 열었음"은 0.15.3에서 시험한 경우에는 나타나지 않았습니다. 표시가 없으면 로그에 그 파일에 대한 내용이 없다는 뜻입니다. 확인은 WARUDO에서 직접 하세요. 열었다는 표시가 나온 경우에 한해, 직후에 기록된 예외가 경고 개수로 나오고 행 메뉴에서 로그 파일을 볼 수 있습니다.
 
 폴더 열기·경로 복사로 실제 위치를 확인하세요. 삭제 기능은 실제 모드 파일을 대상으로 하므로 선택한 파일 이름과 경로를 확인한 뒤 사용합니다.
 
@@ -227,6 +229,24 @@ WARUDO의 `Warudo_Data/StreamingAssets` 폴더 안 `.warudo` 파일은 WARUDO �
 **이전 출력 백업**: 이력 아래 **이력 정리 · 삭제**를 펼치면 같은 이름의 모드를 덮어쓰기 전에 Library에 복사해 둔 이전 파일의 개수와 용량이 보입니다. 빌드가 실패하거나 중단되면 남을 수 있습니다. **백업 폴더 열기**, 백업별 **되돌리기**(원래 위치에 이미 파일이 있으면 휴지통으로 보낸 뒤 복사), **백업 정리**(30일 이전 또는 전부, 휴지통으로 이동)를 쓸 수 있고 빌드 중에는 막힙니다. 원래 위치 기록이 없는 오래된 백업은 "원본 위치 모름"으로 표시되며 폴더에서 직접 옮겨야 합니다.
 
 **실패만 재빌드**는 중복을 줄여 최신 실패 대상을 준비합니다. 기록을 보관하려면 CSV 내보내기를 사용하세요. 이력 기록 삭제와 실제 `.warudo` 파일 삭제는 다른 작업입니다.
+
+## 자동화
+
+스크립트나 에이전트는 `WbbAutomation`(Editor 어셈블리, 창 조작 없음)으로 빌드를 시작할 수 있습니다. 빌드 탭에 저장된 설정(버전, 제작자, 출력 폴더)을 쓰고 바로 돌아오며, 빌드는 에디터 업데이트 루프에서 진행됩니다.
+
+```csharp
+var request = new WbbAutomationRequest { prefabPaths = new[] { "Assets/Props/A.prefab" }, exportType = WbbExportType.Prop, requestId = "nightly-01" };
+string receiptPath, error;
+if (!WbbAutomation.Start(request, out receiptPath, out error))
+    throw new System.Exception(error); // 거절되는 경우: 빌드 진행 중, 잘못된 경로나 id, 프리팹 인덱스 스캔 중
+// 이후 어느 스크립트에서든 WbbAutomation.State(Preparing, Running, Finished, Failed)와 WbbAutomation.LastError를 확인합니다
+// receiptPath의 영수증은 JSON입니다: state, error, warudoStreamingAssets, warudoSource, 항목별 status, message,
+// outputFilePath, outputSizeBytes, sha256, durationSec. state가 Finished나 Failed가 되면 확정입니다.
+```
+
+Finished는 배치가 끝까지 돌았다는 뜻이니 항목별 `status`를 읽으세요. Failed는 시작하지 못했거나 중간에 멈췄다는 뜻입니다. 빌드 중 스크립트가 다시 로드되면 배치가 멈추고 영수증은 Failed로 끝납니다. 영수증은 `Library/StudioRaming/WarudoBatchBuilder/Receipts/`에 저장됩니다. 요청마다 출력 폴더를 따로 줄 수는 없으니 빌드 탭에서 미리 정하세요.
+
+한계: 일반 에디터 창이 열려 있어야 합니다. `-batchmode`로 띄운 에디터에서는 프리팹 인덱스가 갱신되지 않아서, `Start`가 인덱스를 아직 스캔 중이라고 답하거나 `State`가 `Preparing`에서 멈춥니다.
 
 ## 문제가 생겼을 때
 
@@ -299,8 +319,9 @@ Import the downloaded package into Unity; no manual source compilation is requir
 6. [Quick-build a scene object](#quick-build-a-scene-object)
 7. [Export a Unity package](#export-a-unity-package)
 8. [Library and History](#library-and-history)
-9. [Troubleshooting](#troubleshooting)
-10. [FAQ, updates and support](#faq-updates-and-support)
+9. [Automation](#automation)
+10. [Troubleshooting](#troubleshooting)
+11. [FAQ, updates and support](#faq-updates-and-support)
 
 ## What it does
 
@@ -369,6 +390,7 @@ Choose a folder, narrow the list with search and tick targets. List/grid views, 
 | Mod type | Prop or prepared Character; Environment prefab builds are unsupported |
 | Mod version / Author | Metadata for your output mod |
 | Output path | Where files are written; paths from another project may remain |
+| WARUDO in use | The WARUDO folder the build uses and where it came from (from the output folder, WARUDO folder setting, or found through Steam). [Choose WARUDO] lists the WARUDO installs found in the Steam libraries and saves your pick as this project's WARUDO folder setting. A folder marked "leftover folder, not an install" has no Warudo_Data/Managed, so it cannot be chosen. |
 | Folder name / date options | Affect final names shown in the list |
 | Overwrite same name | Update an existing file, with backup and failed-build restoration |
 | Built-in / URP badge | Current Unity pipeline; match WARUDO's setting. A second badge shows WARUDO's value (its URP/NiloToon Enabled option), and a mismatch is flagged as a warning without blocking the build |
@@ -458,7 +480,7 @@ Code outside script folders, shaders and DLLs can be excluded by default. Open *
 
 Expand folder-path settings, configure Prop/Character/Environment folders and refresh. Filter by type or search.
 
-Finding a file and linking it to history are separate. External, copied or moved files can be untracked; rebuilding requires a linked source. A file is linked by its output path first, otherwise by a successful record of the same name and type. For a `.warudo` file inside WARUDO's `Warudo_Data/StreamingAssets` folder the row also shows what WARUDO's own log (`Player.log`) says: "opened by WARUDO at HH:mm" or "not opened since this build" (a column on wide rows, the tooltip on narrow ones). An open is evidence only, not a guarantee that the mod works. Exceptions logged right after the open show as a warning count, and the row menu shows the log file. Open-folder and copy-path actions show the real location. Library deletion acts on actual files, so verify targets first.
+Finding a file and linking it to history are separate. External, copied or moved files can be untracked; rebuilding requires a linked source. A file is linked by its output path first, otherwise by a successful record of the same name and type. A `.warudo` file inside WARUDO's `Warudo_Data/StreamingAssets` folder can also show a hint read from WARUDO's own log (`Player.log`): "opened by WARUDO at HH:mm" or "not opened since this build" (a column on wide rows, the tooltip on narrow ones). Do not rely on it to tell whether WARUDO loaded a mod. WARUDO 0.15.3 does not write the file name to its log when it loads a mod, so "not opened since this build" can show for a mod that is loaded and working, and "opened by WARUDO" did not appear in the cases tried on 0.15.3. No text means the log has nothing about the file. Check in WARUDO itself. If the open hint appears, exceptions logged right after it show as a warning count, and the row menu shows the log file. Open-folder and copy-path actions show the real location. Library deletion acts on actual files, so verify targets first.
 
 ### History: previous operations
 
@@ -473,6 +495,24 @@ Filter records by type, state or search, and group by date, preset or a flat lis
 **Previous output backups**: open **Manage and delete history** below the list to see the count and size of the previous files that Mod Mate copies under Library before a build replaces a mod of the same name. A failed or interrupted build can leave them behind. **Open folder**, **Restore** per backup (a file already at the original path goes to the Recycle Bin first, then the backup is copied back) and **Clean up** (older than 30 days, or all, to the Recycle Bin) are available and are refused while a build runs. An older backup without a record of its original path is listed as origin unknown and has to be moved by hand.
 
 Failed-rebuild preparation reduces duplicates. Use CSV export to retain records. Deleting a history record and deleting a mod file are different actions.
+
+## Automation
+
+Scripts and agents can start a batch through `WbbAutomation` (Editor assembly, no window interaction). It uses the Build tab's saved settings (version, author, output folder) and returns at once; the build runs on the editor's update loop.
+
+```csharp
+var request = new WbbAutomationRequest { prefabPaths = new[] { "Assets/Props/A.prefab" }, exportType = WbbExportType.Prop, requestId = "nightly-01" };
+string receiptPath, error;
+if (!WbbAutomation.Start(request, out receiptPath, out error))
+    throw new System.Exception(error); // refused: a build is running, a bad path or id, the prefab index is scanning
+// later, from any script: poll WbbAutomation.State (Preparing, Running, Finished, Failed) and WbbAutomation.LastError
+// the receipt at receiptPath is JSON: state, error, warudoStreamingAssets, warudoSource and per item status, message,
+// outputFilePath, outputSizeBytes, sha256, durationSec. It is final once state is Finished or Failed.
+```
+
+Finished means the batch ran to its end (read each item's `status`); Failed means it did not start or was stopped. A script reload during a build stops the batch and ends the receipt as Failed. The receipt lives in `Library/StudioRaming/WarudoBatchBuilder/Receipts/`. There is no per-request output folder; set it on the Build tab beforehand.
+
+Limit: it needs a normal editor window. In a `-batchmode` editor the prefab index never updates, so `Start` answers that the index is still scanning, or `State` stays `Preparing`.
 
 ## Troubleshooting
 
@@ -541,8 +581,9 @@ This independent StudioRaming tool and its documentation use the [MIT License](L
 6. [シーンのクイックビルド](#シーンのクイックビルド)
 7. [Unity パッケージの書き出し](#unity-パッケージの書き出し)
 8. [MOD 一覧とビルド履歴](#mod-一覧とビルド履歴)
-9. [問題が起きたとき](#問題が起きたとき)
-10. [FAQ更新問い合わせ](#faq更新問い合わせ)
+9. [自動化](#自動化)
+10. [問題が起きたとき](#問題が起きたとき)
+11. [FAQ更新問い合わせ](#faq更新問い合わせ)
 
 ## できること
 
@@ -613,6 +654,7 @@ SDK があっても MOD のビルド設定が未作成の場合があります�
 | MOD の種類 | Prop または準備済み Character。Environment プリファブビルドは非対応 |
 | MOD バージョン / 作者 | 出力する MOD の情報 |
 | 出力先 | 別プロジェクトのパスが残る場合があるため毎回確認 |
+| 使用中の WARUDO | ビルドが使う WARUDO フォルダとその出所（出力フォルダから / WARUDO フォルダ設定 / Steam から自動検出）。[WARUDO を選択] は Steam ライブラリで見つかった WARUDO を一覧にし、選んだものはこのプロジェクトの WARUDO フォルダ設定に保存されます。「残りフォルダ、インストールではありません」と表示されたフォルダは Warudo_Data/Managed がないため選べません。 |
 | フォルダー名 / 日付 | 最終ファイル名に影響。一覧の表示を確認 |
 | 同名を上書き | 既存出力の更新。バックアップと失敗時の復元あり |
 | Built-in / URP | Unity のパイプライン。WARUDO と合わせる。隣の WARUDO バッジが WARUDO 側の設定（URP/NiloToon の有効化）を示し、違うと警告します（ビルドはブロックしません） |
@@ -702,7 +744,7 @@ SDK があっても MOD のビルド設定が未作成の場合があります�
 
 フォルダーパス設定を開き、Prop・Character・Environment の場所を設定して更新します。種類と検索で絞り込めます。
 
-ファイル発見と履歴への関連付けは別です。外部制作、コピー、移動したファイルは未追跡になる場合があります。再ビルドには関連付いたソースが必要です。関連付けは出力ファイルのパスを先に見て、なければ同じ名前・同じ種類の成功した記録を使います。WARUDO の `Warudo_Data/StreamingAssets` 内の `.warudo` は、WARUDO 自身のログ(`Player.log`)から「WARUDO が HH:mm に開きました」または「このビルド以降は開かれていません」を表示します(広い行は列、狭い行はツールチップ)。開かれた記録は状況証拠で、モッドが動作する保証ではありません。開いた直後の例外は警告の件数で表示され、行メニューでログを表示できます。フォルダーを開く・パスをコピーで位置を確認します。削除は実ファイルが対象なので、名前とパスを先に確認してください。
+ファイル発見と履歴への関連付けは別です。外部制作、コピー、移動したファイルは未追跡になる場合があります。再ビルドには関連付いたソースが必要です。関連付けは出力ファイルのパスを先に見て、なければ同じ名前・同じ種類の成功した記録を使います。WARUDO の `Warudo_Data/StreamingAssets` 内の `.warudo` の行には、WARUDO 自身のログ(`Player.log`)から読み取った参考表示（「WARUDO が HH:mm に開きました」または「このビルド以降は開かれていません」）が出ることがあります（広い行は列、狭い行はツールチップ）。この表示で WARUDO がモッドを読み込んだかどうかを判断しないでください。WARUDO 0.15.3 はモッドを読み込むときにファイル名をログへ書かないため、実際に読み込まれて動作しているモッドにも「このビルド以降は開かれていません」が出ることがあります。「WARUDO が開きました」は、0.15.3 で試した範囲では表示されませんでした。表示がないときは、ログにそのファイルの記録がないという意味です。確認は WARUDO 上で直接行ってください。開かれた表示が出た場合に限り、直後の例外は警告の件数で表示され、行メニューでログを表示できます。フォルダーを開く・パスをコピーで位置を確認します。削除は実ファイルが対象なので、名前とパスを先に確認してください。
 
 ### ビルド履歴: 過去の操作
 
@@ -717,6 +759,24 @@ SDK があっても MOD のビルド設定が未作成の場合があります�
 **以前の出力バックアップ**: 履歴の下の **履歴の整理・削除** を開くと、同名の MOD を上書きする前に Library へコピーした以前のファイルの数と容量が表示されます。ビルドが失敗または中断すると残ることがあります。**フォルダを開く**、バックアップごとの **元に戻す**(元の場所に既にファイルがあればごみ箱へ移してからコピー)、**バックアップを整理**(30 日より前またはすべて、ごみ箱へ移動)を使え、ビルド中は拒否されます。元の場所の記録がない古いバックアップは「元の場所は不明」と表示され、手動で移す必要があります。
 
 失敗対象の再ビルド準備は重複を減らします。保存には CSV 書き出しを使えます。履歴削除と MOD ファイル削除は異なる操作です。
+
+## 自動化
+
+スクリプトやエージェントは `WbbAutomation`（Editor アセンブリ、ウィンドウ操作なし）でビルドを開始できます。ビルドタブに保存された設定（バージョン、作者、出力先）を使い、すぐ戻ります。ビルドはエディターの更新ループで進みます。
+
+```csharp
+var request = new WbbAutomationRequest { prefabPaths = new[] { "Assets/Props/A.prefab" }, exportType = WbbExportType.Prop, requestId = "nightly-01" };
+string receiptPath, error;
+if (!WbbAutomation.Start(request, out receiptPath, out error))
+    throw new System.Exception(error); // 拒否される場合: ビルド実行中、不正なパスや id、プレハブのインデックスをスキャン中
+// その後はどのスクリプトからでも WbbAutomation.State（Preparing, Running, Finished, Failed）と WbbAutomation.LastError を確認します
+// receiptPath のレシートは JSON です: state, error, warudoStreamingAssets, warudoSource と、項目ごとの status, message,
+// outputFilePath, outputSizeBytes, sha256, durationSec。state が Finished か Failed になったら確定です。
+```
+
+Finished はバッチが最後まで実行されたという意味なので、項目ごとの `status` を読んでください。Failed は開始できなかった、または途中で止まったという意味です。ビルド中にスクリプトがリロードされるとバッチが止まり、レシートは Failed で終わります。レシートは `Library/StudioRaming/WarudoBatchBuilder/Receipts/` に保存されます。要求ごとの出力先は指定できないため、ビルドタブで先に設定してください。
+
+制限: 通常のエディターウィンドウが開いている必要があります。`-batchmode` のエディターではプレハブのインデックスが更新されないため、`Start` がインデックスをスキャン中と答えるか、`State` が `Preparing` のまま止まります。
 
 ## 問題が起きたとき
 
