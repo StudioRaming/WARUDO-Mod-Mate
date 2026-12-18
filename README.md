@@ -195,7 +195,7 @@ Code outside script folders, shaders and DLLs can be excluded by default. Open *
 
 Expand folder-path settings, configure Prop/Character/Environment folders and refresh. Filter by type or search.
 
-Finding a file and linking it to history are separate. External, copied or moved files can be untracked; rebuilding requires a linked source. A file is linked by its output path first, otherwise by a successful record of the same name and type. A `.warudo` file inside WARUDO's `Warudo_Data/StreamingAssets` can show a hint read from `Player.log`. On WARUDO 0.15.3 it can say "not opened since this build" for a mod that is loaded, so do not use it as proof; check in WARUDO. Open-folder and copy-path actions show the real location. Library deletion acts on actual files, so verify targets first.
+Finding a file and linking it to history are separate. External, copied or moved files can be untracked; rebuilding requires a linked source. A file is linked by its output path first, otherwise by a successful record of the same name and type. A `.warudo` file inside WARUDO's `Warudo_Data/StreamingAssets` can show a hint read from `Player.log`: "WARUDO opened this build" only when the log names the build name stored inside the file, otherwise "WARUDO log does not say" (which does not mean it was not opened; WARUDO mostly writes no file name when it loads a mod). Checked on WARUDO 0.15.3, not on 0.14.3. It is not proof that the mod works; check in WARUDO. Open-folder and copy-path actions show the real location. Library deletion acts on actual files, so verify targets first.
 
 ### History: previous operations
 
