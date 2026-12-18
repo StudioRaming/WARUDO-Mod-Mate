@@ -262,45 +262,45 @@ namespace StudioRaming.WarudoBatchBuilder
                 "Library.WarudoOpened",
                 new[]
                 {
-                    "WARUDO가 {0}에 열었음",
-                    "opened by WARUDO at {0}",
-                    "{0} に WARUDO が開きました"
+                    "WARUDO가 이 빌드를 열었음",
+                    "WARUDO opened this build",
+                    "WARUDO がこのビルドを開きました"
                 }
             },
             {
-                "Library.WarudoNotOpened",
+                "Library.WarudoNoEvidence",
                 new[]
                 {
-                    "이 빌드 이후 열리지 않음",
-                    "not opened since this build",
-                    "このビルド以降は開かれていません"
+                    "WARUDO 로그에 기록 없음",
+                    "WARUDO log does not say",
+                    "WARUDO のログに記録なし"
                 }
             },
             {
-                "Library.WarudoErrors",
+                "Library.WarudoNoEvidenceTip",
                 new[]
                 {
-                    "· 오류 {0}",
-                    "· {0} error(s)",
-                    "· エラー {0}"
+                    "WARUDO 자체 로그(Player.log)에 이 빌드를 읽었다는 줄이 없습니다. 열리지 않았다는 뜻이 아닙니다. WARUDO는 모드를 불러올 때 대부분 파일 이름을 로그에 남기지 않고, 로그가 오래됐거나 WARUDO 버전이 다르면 기록이 없을 수 있습니다.",
+                    "The WARUDO log (Player.log) has no line that shows it read this build. That does not mean it was not opened: WARUDO mostly does not write the file name when it loads a mod, and an old log or another WARUDO version may have no record.",
+                    "WARUDO 自身のログ(Player.log)に、このビルドを読み込んだ行がありません。開かれていないという意味ではありません。WARUDO はモッドを読み込む際にファイル名をほとんど記録せず、古いログや別バージョンでは記録がない場合があります。"
                 }
             },
             {
-                "Library.WarudoErrorsTip",
+                "Library.WarudoSameRunTip",
                 new[]
                 {
-                    "WARUDO 로그에서 이 모드를 연 직후 예외 {0}건이 기록됐습니다. 행 메뉴에서 WARUDO 로그를 열 수 있습니다.",
-                    "WARUDO logged {0} exception(s) right after it opened this mod. The row menu shows the log file.",
-                    "このモッドを開いた直後に WARUDO が例外を {0} 件記録しました。行メニューからログを開けます。"
+                    "WARUDO 로그에 이 파일을 만든 빌드 실행은 기록돼 있지만, 같은 실행에서 만든 파일이 목록에 여러 개라 그중 어느 것을 열었는지는 로그로 알 수 없습니다.",
+                    "The WARUDO log shows WARUDO reading the build run that made this file, but several listed files came from that same run, and the log does not say which of them WARUDO opened.",
+                    "WARUDO のログには、このファイルを作ったビルド実行を読み込んだ記録がありますが、同じ実行で作られたファイルが一覧に複数あり、どれを開いたかはログから分かりません。"
                 }
             },
             {
                 "Library.WarudoTip",
                 new[]
                 {
-                    "WARUDO 자체 로그(Player.log)에서 읽은 정황입니다. 열렸다는 기록이 모드가 제대로 동작한다는 보증은 아닙니다. 시각은 참조 기록 직전 타임스탬프 줄 기준입니다.",
-                    "Read from WARUDO's own log (Player.log). An open is evidence only, not a guarantee that the mod works. The time is from the last time-stamped log line before the reference.",
-                    "WARUDO 自身のログ(Player.log)から読み取った状況証拠です。開かれた記録は、モッドが正しく動作する保証ではありません。時刻は参照の直前にある時刻付き行のものです。"
+                    "WARUDO 자체 로그(Player.log)에서 이 파일 안에 들어 있는 빌드 식별 이름을 확인했습니다. 열렸다는 기록이 모드가 제대로 동작한다는 보증은 아닙니다.",
+                    "Found in WARUDO's own log (Player.log): the build name stored inside this file. An open is evidence only, not a guarantee that the mod works.",
+                    "このファイルに保存されているビルド識別名を WARUDO 自身のログ(Player.log)で確認しました。開かれた記録は、モッドが正しく動作する保証ではありません。"
                 }
             },
             {

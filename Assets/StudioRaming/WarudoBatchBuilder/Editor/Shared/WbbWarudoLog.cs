@@ -7,7 +7,8 @@ using UnityEditor;
 namespace StudioRaming.WarudoBatchBuilder
 {
     // Reads WARUDO's own log (Player.log) to show whether WARUDO opened a built mod. This is evidence, not proof: the log
-    // has no "loaded successfully" line for props and characters, only a reference check and an unload line.
+    // names no mod file when it loads one, so a build counts as opened only when the log names its build stamp (see
+    // WbbWarudoLog.Parse.cs); otherwise the log "does not say".
     //
     // The log is held open by WARUDO while it runs and can be several MB, so Read never touches the disk: it returns the
     // last finished read and starts the next one on a worker thread (the same shape as WbbWarudoPipeline, because the Build
@@ -15,7 +16,7 @@ namespace StudioRaming.WarudoBatchBuilder
     public static partial class WbbWarudoLog
     {
         private const double RecheckSeconds = 3.0;
-        // Only the end of the log is read: the newest references are what a just-built mod needs.
+        // Only the end of the log is read: the newest loads are what a just-built mod needs.
         private const long MaxReadBytes = 4L * 1024L * 1024L;
 
         // One finished read. Never changed after it is made, so the worker can hand it to the main thread whole.
@@ -45,14 +46,6 @@ namespace StudioRaming.WarudoBatchBuilder
             public bool HasLog
             {
                 get { return exists && readable && parsed != null; }
-            }
-
-            public WbbWarudoModRef Find(string relativePath)
-            {
-                WbbWarudoModRef mod;
-                if (parsed == null || !parsed.mods.TryGetValue(RelativeKey(relativePath), out mod))
-                    return null;
-                return mod;
             }
         }
 
@@ -170,17 +163,6 @@ namespace StudioRaming.WarudoBatchBuilder
                 }
 
                 WbbWarudoParsed parsed = Parse(text);
-                // While WARUDO runs, its log's last write time can trail what was written; the length of the open handle
-                // then differs from the directory entry's, and the newest line is from now.
-                DateTime anchor = info.Length != length ? DateTime.Now : info.LastWriteTime;
-                if (parsed.hasStamp)
-                    parsed.firstStampAt = ResolveTime(anchor, parsed, new WbbWarudoModRef { timeOfDay = parsed.firstStamp, dayOffset = 0 });
-                foreach (WbbWarudoModRef mod in parsed.mods.Values)
-                {
-                    if (mod.hasTime && parsed.hasStamp)
-                        mod.at = ResolveTime(anchor, parsed, mod);
-                }
-
                 return new Snapshot(path, true, true, length, writeUtc, parsed, "");
             }
         }

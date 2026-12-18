@@ -12,6 +12,7 @@ namespace StudioRaming.WarudoBatchBuilder
             displayLangVersion = WbbLang.Version;
             string noVersion = L("Library.NoVersion");
             WbbWarudoLog.Snapshot warudoLog = WbbWarudoLog.Read();
+            CollectWarudoStamps(warudoLog);
             for (int i = 0; i < rows.Count; i++)
             {
                 var row = rows[i];

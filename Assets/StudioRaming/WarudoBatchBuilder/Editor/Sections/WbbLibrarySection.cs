@@ -57,7 +57,8 @@ namespace StudioRaming.WarudoBatchBuilder
             public string warudoText = "";
             public Color warudoColor;
             public GUIContent warudoContent;
-            public int warudoErrors;
+            // Build stamp read from the .warudo file; empty when it has none or the row is not in a WARUDO data folder.
+            public string warudoStamp = "";
         }
 
         private readonly WbbWindow host;

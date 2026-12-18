@@ -1,0 +1,473 @@
+Checking path access for umod-compiled-1c3b03cd-c551-444a-ade6-3d70d9127e50, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for umod-compiled-1c3b03cd-c551-444a-ade6-3d70d9127e50, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Added PropAsset asset 소품(Prop) (f4fee1a9-2f1c-4a0e-853f-17e578be0705)
+Found assets
+	Assets/_WBB_Temp_do_not_edit_20261219-060114_1662/Build/Prop.prefab
+VRC Conversion - Bones: Finished in 0 ms
+VRC Conversion - Colliders: Finished in 0 ms
+Available skinned mesh renderers: 
+Available mesh renderers: Prop(Clone)
+Available materials: ZzMat
+Registered StructuredData type MeshData`1
+[MingSky] probe: gap between two updates 291 ms; cameras rendered 1 ms in it (longest 1 ms)
+Checking path access for umod-compiled-1c3b03cd-c551-444a-ade6-3d70d9127e50, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+[MingSky] probe: gap between two updates 5125 ms; cameras rendered 1 ms in it (longest 1 ms)
+Checking path access for umod-compiled-1c3b03cd-c551-444a-ade6-3d70d9127e50, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for umod-compiled-1c3b03cd-c551-444a-ade6-3d70d9127e50, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+[MingSky] probe: gap between two updates 5201 ms; cameras rendered 1 ms in it (longest 1 ms)
+Checking path access for umod-compiled-1c3b03cd-c551-444a-ade6-3d70d9127e50, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for umod-compiled-1c3b03cd-c551-444a-ade6-3d70d9127e50, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Added CharacterAsset asset 캐릭터 (4d9e4dce-80ee-4f36-be8b-e706572a41d9)
+Fallback handler could not load library C:/Program Files (x86)/Steam/steamapps/common/Warudo/Warudo_Data/MonoBleedingEdge/data-000001800DB800A0.dll
+StudioRaming.VModular.VModularBlendshapeSync
+StudioRaming.VModular.VModularConstraintKind
+StudioRaming.VModular.VModularUpMode
+StudioRaming.VModular.VModularAxes
+StudioRaming.VModular.VModularConstraintSource
+StudioRaming.VModular.VModularConstraint
+StudioRaming.VModular.VModularConstraintDriver
+StudioRaming.VModular.VModularConstraintMath
+StudioRaming.VModular.VModularMenuHost
+StudioRaming.VModular.VModularItemKind
+StudioRaming.VModular.VModularShapeTarget
+StudioRaming.VModular.VModularMaterialTarget
+StudioRaming.VModular.VModularMenuItem
+StudioRaming.VModular.VModularRestFrames
+StudioRaming.VModular.VModularRuleKind
+StudioRaming.VModular.VModularConditionKind
+StudioRaming.VModular.VModularRuleCondition
+StudioRaming.VModular.VModularRuleAction
+StudioRaming.VModular.VModularRuleProperty
+StudioRaming.VModular.VModularWire
+StudioRaming.VModular.VModularBlendshapeSync+Binding
+StudioRaming.VModular.VModularConstraintMath+Source
+StudioRaming.VModular.VModularConstraintMath+Frame
+StudioRaming.VModular.VModularConstraintMath+UpSetup
+StudioRaming.VModular.VModularMenuHost+ShapeSlot
+StudioRaming.VModular.VModularRestFrames+PositionMap
+Found assets
+	Assets/_WBB_Temp_do_not_edit_20261219-061945_6036/Build/Character.prefab
+All humanoid bones are normalized. Skipping bone normalization
+Normalize Bones: Finished in 1.0216 ms
+VRC Conversion - Bones: Finished in 0 ms
+VRC Conversion - Colliders: Finished in 0 ms
+IKSolverLookAt eyes setup is invalid. Can't initiate solver.
+Available skinned mesh renderers: Body, Outfit/OutfitBody
+Available mesh renderers: Armature/Hips/Spine/Chest/Head/HatBone$97128aef-1472-4838-addd-9018c287d4dd/HatCube, Armature/Hips/Spine/Chest/CapeCube$a544e9b5-913c-4cb2-a546-daa595d87494
+Available materials: Body, OutRed, HatOrange, CapeGreen
+Available VRM blendshape clips: 
+[MingSky] probe: gap between two updates 322 ms; cameras rendered 1 ms in it (longest 1 ms)
+Checking path access for Warudo.Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for Warudo.Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for Warudo.Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+[MingSky] probe: gap between two updates 498 ms; cameras rendered 1 ms in it (longest 1 ms)
+Checking path access for Warudo.Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for Warudo.Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for Warudo.Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for Warudo.Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for Warudo.Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for Warudo.Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for Warudo.Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+[MingSky] probe: gap between two updates 249 ms; cameras rendered 1 ms in it (longest 1 ms)
+[PhotoBooth] fxcam: write 'Brightness': The given key 'Brightness' was not present in the dictionary.
+[PhotoBooth] fxcam: write 'Contrast': The given key 'Contrast' was not present in the dictionary.
+Attempting to broadcast data input port with unknown key: Status. Did you use nameof()?
+[iFacialMocapClient] Stopped client on port 49983
+Unloading 4 Unused Serialized files (Serialized files now loaded: 40)
+Unloaded ModHost<MT0116_RC9E_BRP_MAYO_CS> at file:///C:/Program Files (x86)/Steam/steamapps/common/Warudo/Warudo_Data/StreamingAssets/Characters/qa-mlc-MAYO-BRP.warudo
+Unloaded ModHost<ZzMAFix_MAChar> at file:///C:/Program Files (x86)/Steam/steamapps/common/Warudo/Warudo_Data/StreamingAssets/Characters/zz-wbb013-charA.warudo
+Unloaded ModHost<ZzFeat_ZzProp> at file:///C:/Program Files (x86)/Steam/steamapps/common/Warudo/Warudo_Data/StreamingAssets/Props/zz-wbb013-prop.warudo
+[PhotoBooth] deferred FX-CAM restore completed.
+Checking path access for umod-compiled-1c3b03cd-c551-444a-ade6-3d70d9127e50, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+[PhotoBooth] overlay teardown: owned created=1 aliveAtTeardown=1 (Texture2D=1 Sprite=0 Material=0) swept | tips=7 registered=11 replaced=4 | alive after 2 frames: Texture2D=188 Sprite=41 Material=112 RenderTexture=31 Mesh=27 mono=1347948KB
+UnloadTime: 4.673000 ms
+Added OnboardingAssistantAsset asset 초보자 설정 도우미 (c9bf4a68-274e-4c4a-aad8-03d05216a271)
+Added CameraAsset asset 카메라 (bc77a8de-5252-4bb9-bbfa-ec65adb66c66)
+Added EnvironmentAsset asset 환경 (7c36c026-137d-4f36-bb3a-1e7360a5ff2b)
+Added DirectionalLightAsset asset 디렉셔널 라이트 (44cbce51-9270-493a-b456-15fdee236829)
+Added CharacterAsset asset 캐릭터 (29399e49-1c26-41bb-b40f-294dc0590f68)
+Added PointLightAsset asset 포인트 라이트 (9344187e-a816-4d0d-86e0-5b86e9bec5b4)
+Added CharacterAsset asset 캐릭터 (4d9e4dce-80ee-4f36-be8b-e706572a41d9)
+Added FPSCounterAsset asset FPS 카운터 (a7ccf52a-c738-4257-b4a8-10dde32a11d6)
+Added PointLightAsset asset 포인트 라이트 (7e43e5dc-f21d-43c7-a267-0634bd9a90ae)
+Checking path access for StudioRaming.MingToon.Warudo.PostProcessing.12f5c72, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.MingToon.Warudo.PostProcessing.12f5c72, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.MingToon.Warudo.PostProcessing.12f5c72, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.MingToon.Warudo.PostProcessing.12f5c72, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.MingToon.Warudo.PostProcessing.12f5c72, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Added MingToonPostProcessAsset asset PhotoFilter / 포토필터 (fab6d7a0-ca34-4b45-a90a-78bd8f1cecf3)
+Checking path access for StudioRaming.PhotoBooth.d1, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.PhotoBooth.d1, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+[PhotoBooth] 0.1.12 ready (instances in scene: 1)
+[PhotoBooth] env v=0.1.12 warudo=0.15.3 unity=2021.3.45f2 pipe=BRP win=777x964 tex=784x968 scale=1.01 compat=out=modern bg=modern keying=found compose=ok preview=ok char=modern pidi=off spout=inc1,out0 hz=off gpu=NVIDIA GeForce RTX 3060 Ti vram=8024MB maxtex=16384
+[PBDIAG] start v=0.1.12 api=Direct3D11 gpu=NVIDIA GeForce RTX 3060 Ti vendor=4318 gfxver=Direct3D 11.0 [level 11.1] vram=8024MB pipe=BRP colorspace=Linear hdrAsset=n/a hdrCam=1 renderScale=n/a rtfmt=ARGBHalf
+Added PhotoBoothAsset asset PhotoBooth / 포토부스 (6cd09eac-153d-4147-83e8-677c6b39729b)
+Added iFacialMocapReceiverAsset asset iFacialMocap 리시버 (8a494b13-9f16-4652-b93e-8763aa935db5)
+Added MingSnowAsset asset MingSnow / 밍스노우 / ミンスノー (72e7d15f-2502-4d29-aa84-a492b345818a)
+Added PropAsset asset 소품(Prop) (f4fee1a9-2f1c-4a0e-853f-17e578be0705)
+Added MingRainAsset asset MingRain / 밍레인 / ミンレイン (3ebac179-d05a-401c-8772-32072de1ddd8)
+Added UnknownAsset asset MingWalk (6f20fa7b-c9b2-4a8d-ab22-03bddc659b96)
+Added WeatherSkyAsset asset MingSky / 밍스카이 / ミンスカイ (1d3bab88-346b-4d29-adb8-3ffb81c3e13e)
+[OutfitSwitcher] language read: field='Auto' warudo='ko' system='Korean' culture='ko' -> ko
+Checking path access for StudioRaming.OutfitSwitcher, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.OutfitSwitcher, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.OutfitSwitcher, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.OutfitSwitcher, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Added OutfitSwitcherBRP asset Outfit Switcher BRP / 의상 전환 (BRP) (8e55dedd-023b-4b42-8c13-58dc3a5252d5)
+No VLBConfigOverride found in the mod. Skipping VLB patch.
+Loading environment at path: Assets/UnityEnvironment/JP_School gymnasium_V2/Scenes/Celebration 1/Environment.unity
+Fallback handler could not load library C:/Program Files (x86)/Steam/steamapps/common/Warudo/Warudo_Data/MonoBleedingEdge/data-0000017D83810020.dll
+Fallback handler could not load library C:/Program Files (x86)/Steam/steamapps/common/Warudo/Warudo_Data/MonoBleedingEdge/data-0000017DD411D250.dll
+Fallback handler could not load library C:/Program Files (x86)/Steam/steamapps/common/Warudo/Warudo_Data/MonoBleedingEdge/data-000001800CEC7F60.dll
+StudioRaming.MingToon.MingBoundaryBlendMode
+StudioRaming.MingToon.MingDepthTextureProvider
+StudioRaming.MingToon.MingFaceDirectionProvider
+StudioRaming.MingToon.MingInstanceKey
+StudioRaming.MingToon.MingShadowPatternRuntime
+StudioRaming.MingToon.MingToonLookProfile
+StudioRaming.MingToon.MingUploadOptimizationMode
+StudioRaming.MingToon.MingToonManager
+StudioRaming.MingToon.MingPropertyBlockValueKind
+StudioRaming.MingToon.MingPropertyBlockProperty
+StudioRaming.MingToon.MingPropertyBlockThreeWayRestore
+StudioRaming.MingToon.MingDepthTextureProvider+CameraGlobalSnapshot
+StudioRaming.MingToon.MingDepthTextureProvider+CameraFlagState
+StudioRaming.MingToon.MingFaceDirectionProvider+PublishedBlockSnapshot
+StudioRaming.MingToon.MingToonManager+ShaderNameClassification
+StudioRaming.MingToon.MingToonManager+MaterialFamilyClassification
+StudioRaming.MingToon.MingToonManager+BindingSnapshot
+StudioRaming.MingToon.MingToonManager+FaceDirectionBinding
+StudioRaming.MingToon.MingToonManager+PublishedFaceDirectionSnapshot
+WqbProbe.WqbProbeAsm
+WqbProbeHelper
+WqbProbePlain
+Found assets
+	Assets/_MingToon_WarudoBuild_aaac799e/Character.prefab
+Bone Hips has non-zero local rotation
+Normalize Bones: Finished in 11269.8824 ms
+VRC Conversion - Bones: Finished in 0 ms
+VRC Conversion - Colliders: Finished in 0 ms
+Available skinned mesh renderers: Armature/Hips/Spine/Chest/Neck/Head/_AFK_Neko_Head_/Neko, Armature/Hips/Spine/Chest/Shoulder.L/Upper_arm.L/Lower_arm.L/Hand.L/_AFK_Neko_Hand/Neko, Armature/Hips/Spine/Chest/_AFK_Neko_Chest/Neko, Body, Body_2, MAYO_Arm_Belt, MAYO_Dress, MAYO_Hair_Ahoge, MAYO_Hair_Back, MAYO_Hair_Base, MAYO_Hair_Front, MAYO_Hair_Pin, MAYO_Hair_Side, MAYO_Hair_Side_2, MAYO_Hair_Side_3, MAYO_Kemomimi, MAYO_Kemoshippo, MAYO_Leg_Belt, MAYO_Leg_Ribbon, MAYO_Ribbon, MAYO_Shoes_High, MAYO_Shoes_Normal, MAYO_Shorts, MAYO_Stocking, MAYO_Underwear_Bra, MAYO_Underwear_Panty, _AFK_Neko_World/Neko
+Available mesh renderers: 
+Available materials: MAYO_AFK_MingEditable, MAYO_Face_MingEditable, MAYO_Face_Other_MingEditable, MAYO_Body_MingEditable, MAYO_Dress_MingEditable, MAYO_Hair_Front_MingEditable, MAYO_Hair_Back_MingEditable, MAYO_Hair_Back_Ribbon_MingEditable, Front_Shadow_MingEditable, MAYO_Hair_Front_Ribbon_MingEditable, MAYO_Kemomimi_MingEditable, MAYO_Kemoshippo_MingEditable, MAYO_Shoes_MingEditable, MAYO_Stocking_MingEditable, MAYO_Underwear_MingEditable
+Available VRM blendshape clips: 
+Fallback handler could not load library C:/Program Files (x86)/Steam/steamapps/common/Warudo/Warudo_Data/MonoBleedingEdge/data-0000017E512BB030.dll
+StudioRaming.VModular.VModularBlendshapeSync
+StudioRaming.VModular.VModularConstraintKind
+StudioRaming.VModular.VModularUpMode
+StudioRaming.VModular.VModularAxes
+StudioRaming.VModular.VModularConstraintSource
+StudioRaming.VModular.VModularConstraint
+StudioRaming.VModular.VModularConstraintDriver
+StudioRaming.VModular.VModularConstraintMath
+StudioRaming.VModular.VModularMenuHost
+StudioRaming.VModular.VModularItemKind
+StudioRaming.VModular.VModularShapeTarget
+StudioRaming.VModular.VModularMaterialTarget
+StudioRaming.VModular.VModularMenuItem
+StudioRaming.VModular.VModularRestFrames
+StudioRaming.VModular.VModularRuleKind
+StudioRaming.VModular.VModularConditionKind
+StudioRaming.VModular.VModularRuleCondition
+StudioRaming.VModular.VModularRuleAction
+StudioRaming.VModular.VModularRuleProperty
+StudioRaming.VModular.VModularWire
+StudioRaming.VModular.VModularBlendshapeSync+Binding
+StudioRaming.VModular.VModularConstraintMath+Source
+StudioRaming.VModular.VModularConstraintMath+Frame
+StudioRaming.VModular.VModularConstraintMath+UpSetup
+StudioRaming.VModular.VModularMenuHost+ShapeSlot
+StudioRaming.VModular.VModularRestFrames+PositionMap
+Found assets
+	Assets/_WBB_Temp_do_not_edit_20261219-061945_6036/Build/Character.prefab
+All humanoid bones are normalized. Skipping bone normalization
+Normalize Bones: Finished in 0 ms
+VRC Conversion - Bones: Finished in 0 ms
+VRC Conversion - Colliders: Finished in 0 ms
+Available skinned mesh renderers: Body, Outfit/OutfitBody
+Available mesh renderers: Armature/Hips/Spine/Chest/Head/HatBone$97128aef-1472-4838-addd-9018c287d4dd/HatCube, Armature/Hips/Spine/Chest/CapeCube$a544e9b5-913c-4cb2-a546-daa595d87494
+Available materials: Body, OutRed, HatOrange, CapeGreen
+Available VRM blendshape clips: 
+Checking path access for StudioRaming.MingToon.Warudo.PostProcessing.12f5c72, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.MingToon.Warudo.PostProcessing.12f5c72, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.MingToon.Warudo.PostProcessing.12f5c72, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.MingToon.Warudo.PostProcessing.12f5c72, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.MingToon.Warudo.PostProcessing.12f5c72, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.PhotoBooth.d1, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.PhotoBooth.d1, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+[PhotoBooth] Ux shell built: tabs=7 slots=4 scaleK=0.9
+Found assets
+	Assets/_WBB_Temp_do_not_edit_20261219-060114_1662/Build/Prop.prefab
+VRC Conversion - Bones: Finished in 0 ms
+VRC Conversion - Colliders: Finished in 0 ms
+Available skinned mesh renderers: 
+Available mesh renderers: Prop(Clone)
+Available materials: ZzMat
+Created property port PropertyValue with type bool
+There are 2 character assets
+Added graph 새 블루프린트 (440c46eb-4f21-43e6-800a-322ea6570834)
+Added graph 페이스 트래킹 - iFacialMocap (df58e4fc-e68b-4c75-a171-4bd9516730ed)
+Added graph zz-os-nodes (adaa3ae8-ca9c-478b-a045-968597c81406)
+Checking path access for StudioRaming.MingLightController.Warudo, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.MingLightController.Warudo, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.MingLightController.Warudo, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.MingLightController.Warudo, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.MingLightController.Warudo, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.MingLightController.Warudo, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.OutfitSwitcher, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.OutfitSwitcher, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.OutfitSwitcher, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.OutfitSwitcher, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.PhotoBooth.d1, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.PhotoBooth.d1, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.MingToon.Warudo.PostProcessing.12f5c72, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.MingToon.Warudo.PostProcessing.12f5c72, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.SkyboxSwitcher, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.SkyboxSwitcher, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.SkyboxSwitcher, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.SkyboxSwitcher, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.SpoutPlus.dev, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.WarudoColorStudio, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for StudioRaming.WarudoColorStudio, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Found Script on Root
+Found Script on Root
+Found Script on Root
+Found Script on Root
+Found Script on Root
+Found Script on Root
+Found Script on Root
+Found Script on Root
+Found Script on Prop(Clone)
+[WqbProbe] asm alive manager=Root
+[WqbProbe] plain alive token=RC33-BRP helper=Root/children=28
+<color=#0099bc><b>DOTWEEN ► </b></color>Target or field is missing/null () ► 
+
+  at (wrapper managed-to-native) UnityEngine.Behaviour.get_isActiveAndEnabled(UnityEngine.Behaviour)
+  at UnityEngine.EventSystems.UIBehaviour.IsActive () [0x00000] in <c79fc2aac98d45768431e267a803e1cd>:0 
+  at UnityEngine.UI.Graphic.SetVerticesDirty () [0x00000] in <c79fc2aac98d45768431e267a803e1cd>:0 
+  at UnityEngine.UI.Graphic.set_color (UnityEngine.Color value) [0x0000e] in <c79fc2aac98d45768431e267a803e1cd>:0 
+  at DG.Tweening.DOTweenModuleUI+<>c__DisplayClass36_0.<DOFade>b__1 (UnityEngine.Color x) [0x00000] in <8e2aa2aaf4414156bb4436d74caa027b>:0 
+  at DG.Tweening.Plugins.ColorPlugin.EvaluateAndApply (DG.Tweening.Plugins.Options.ColorOptions options, DG.Tweening.Tween t, System.Boolean isRelative, DG.Tweening.Core.DOGetter`1[T] getter, DG.Tweening.Core.DOSetter`1[T] setter, System.Single elapsed, UnityEngine.Color startValue, UnityEngine.Color changeValue, System.Single duration, System.Boolean usingInversePosition, System.Int32 newCompletedSteps, DG.Tweening.Core.Enums.UpdateNotice updateNotice) [0x0013c] in <00ccbcc93af547c887a93fefa547171b>:0 
+  at DG.Tweening.Core.TweenerCore`3[T1,T2,TPlugOptions].ApplyTween (System.Single prevPosition, System.Int32 prevCompletedLoops, System.Int32 newCompletedSteps, System.Boolean useInversePosition, DG.Tweening.Core.Enums.UpdateMode updateMode, DG.Tweening.Core.Enums.UpdateNotice updateNotice) [0x00043] in <00ccbcc93af547c887a93fefa547171b>:0 
+
+Checking path access for umod-compiled-1c3b03cd-c551-444a-ade6-3d70d9127e50, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+[PhotoBooth] draw space: cam=(0,0,784,968) photo=(0,0,784,968) screen=777x964 tex=784x968 raster=784x968 display=(0,0,777,964) (window)
+[PhotoBooth] file drop ready (hwnd=0x190D94, elevated=False, previousHookRemoved=False)
+[PhotoBooth] sticker layout: the scene value is kept (scene time 639304607665521093, newest known time 639304607665521093, scene file Ok)
+[PhotoBooth] stickers loaded (layout time 639304607665521093):
+[PhotoBooth] slots for scene key 'zz-wbb013' were restored from the scene's embedded copy (no slot file yet).
+[PhotoBooth] Photo Filter found with Enabled=True, RayLensEnabled=False
+[MingSky] probe: gap between two updates 29957 ms; cameras rendered 1 ms in it (longest 1 ms)
+[OutfitSwitcher] language read: field='자동 (WARUDO 언어)' warudo='ko' system='Korean' culture='ko' -> ko
+Unloading 56 unused Assets to reduce memory usage. Loaded Objects now: 22030.
+Total: 121.580200 ms (FindLiveObjects: 1.249400 ms CreateObjectMapping: 0.347600 ms MarkObjects: 117.371300 ms  DeleteObjects: 2.611500 ms)
+
+The referenced script on this Behaviour (Game Object 'Area Light_door') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light_door (3)') is missing!
+The referenced script on this Behaviour (Game Object 'Point light (7)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (20)') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light_door (2)') is missing!
+The referenced script on this Behaviour (Game Object 'Point light_storage2') is missing!
+The referenced script on this Behaviour (Game Object 'Directional Light_B') is missing!
+The referenced script on this Behaviour (Game Object 'Directional Light_A') is missing!
+The referenced script on this Behaviour (Game Object 'Point Light (2)') is missing!
+The referenced script on this Behaviour (Game Object 'Point Light (1)') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light (2)') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light (13)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (21)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (23)') is missing!
+The referenced script on this Behaviour (Game Object 'Point Light') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light (18)') is missing!
+The referenced script on this Behaviour (Game Object 'Point light (5)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (29)') is missing!
+The referenced script on this Behaviour (Game Object 'Point light (8)') is missing!
+The referenced script on this Behaviour (Game Object 'Point light (10)') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light (14)') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light (6)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (15)') is missing!
+The referenced script on this Behaviour (Game Object 'Point light (4)') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light (4)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (2)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (12)') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light_door (8)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (17)') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light (9)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (18)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (13)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (7)') is missing!
+The referenced script on this Behaviour (Game Object 'Point light (6)') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light_door (1)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (31)') is missing!
+The referenced script on this Behaviour (Game Object 'Point light (9)') is missing!
+The referenced script on this Behaviour (Game Object 'Point light_storage2 (1)') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light (5)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (22)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (14)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (27)') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light (7)') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light_door (9)') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light (3)') is missing!
+The referenced script on this Behaviour (Game Object 'Directional Light_C') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (30)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (4)') is missing!
+The referenced script on this Behaviour (Game Object 'Point light (3)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (10)') is missing!
+The referenced script on this Behaviour (Game Object 'Point light_storage1 (1)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (28)') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light_door (7)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (5)') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light (20)') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light (19)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (6)') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light (12)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (11)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light') is missing!
+The referenced script on this Behaviour (Game Object 'Point light_storage1') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (19)') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light (11)') is missing!
+The referenced script on this Behaviour (Game Object 'Point light_entrance') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light (17)') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light (16)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (26)') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light (15)') is missing!
+The referenced script on this Behaviour (Game Object 'Point light (2)') is missing!
+The referenced script on this Behaviour (Game Object 'Point light_room3') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (3)') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light (1)') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light (10)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (24)') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light_door (4)') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light (8)') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light (21)') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light_door (6)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (1)') is missing!
+The referenced script on this Behaviour (Game Object 'Point light (1)') is missing!
+The referenced script on this Behaviour (Game Object 'Area Light_door (5)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (8)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (25)') is missing!
+The referenced script on this Behaviour (Game Object 'Spot Light (16)') is missing!
+The referenced script on this Behaviour (Game Object 'Point light_storage1 (2)') is missing!
+Loaded scene Environment with 2 root game objects
+Root gameObject names: LinkAnchor, GameObject
+Applying environment settings
+[PhotoBooth] light rotation changed outside PhotoBooth; keeping it (15.0, 90.0, 0.0)
+[MingSky] probe: gap between two updates 762 ms; cameras rendered 1 ms in it (longest 1 ms)
+Updating skybox reflection
+[WqbProbe] asm update 120 frames
+Checking path access for umod-compiled-1c3b03cd-c551-444a-ade6-3d70d9127e50, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for umod-compiled-1c3b03cd-c551-444a-ade6-3d70d9127e50, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for umod-compiled-1c3b03cd-c551-444a-ade6-3d70d9127e50, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for umod-compiled-1c3b03cd-c551-444a-ade6-3d70d9127e50, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for umod-compiled-1c3b03cd-c551-444a-ade6-3d70d9127e50, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Added CharacterAsset asset 캐릭터 (f455571b-383c-4387-b39e-9611812d561b)
+StudioRaming.VModular.VModularBlendshapeSync
+StudioRaming.VModular.VModularConstraintKind
+StudioRaming.VModular.VModularUpMode
+StudioRaming.VModular.VModularAxes
+StudioRaming.VModular.VModularConstraintSource
+StudioRaming.VModular.VModularConstraint
+StudioRaming.VModular.VModularConstraintDriver
+StudioRaming.VModular.VModularConstraintMath
+StudioRaming.VModular.VModularMenuHost
+StudioRaming.VModular.VModularItemKind
+StudioRaming.VModular.VModularShapeTarget
+StudioRaming.VModular.VModularMaterialTarget
+StudioRaming.VModular.VModularMenuItem
+StudioRaming.VModular.VModularRestFrames
+StudioRaming.VModular.VModularRuleKind
+StudioRaming.VModular.VModularConditionKind
+StudioRaming.VModular.VModularRuleCondition
+StudioRaming.VModular.VModularRuleAction
+StudioRaming.VModular.VModularRuleProperty
+StudioRaming.VModular.VModularWire
+StudioRaming.VModular.VModularBlendshapeSync+Binding
+StudioRaming.VModular.VModularConstraintMath+Source
+StudioRaming.VModular.VModularConstraintMath+Frame
+StudioRaming.VModular.VModularConstraintMath+UpSetup
+StudioRaming.VModular.VModularMenuHost+ShapeSlot
+StudioRaming.VModular.VModularRestFrames+PositionMap
+Found assets
+	Assets/_WBB_Temp_do_not_edit_20261219-061945_6036/Build/Character.prefab
+All humanoid bones are normalized. Skipping bone normalization
+Normalize Bones: Finished in 1.0249 ms
+VRC Conversion - Bones: Finished in 0 ms
+VRC Conversion - Colliders: Finished in 0 ms
+Available skinned mesh renderers: Body, Outfit/OutfitBody
+Available mesh renderers: Armature/Hips/Spine/Chest/Head/HatBone$97128aef-1472-4838-addd-9018c287d4dd/HatCube, Armature/Hips/Spine/Chest/CapeCube$a544e9b5-913c-4cb2-a546-daa595d87494
+Available materials: Body, OutRed, HatOrange, CapeGreen
+Available VRM blendshape clips: 
+[MingSky] probe: gap between two updates 436 ms; cameras rendered 1 ms in it (longest 1 ms)
+Checking path access for umod-compiled-1c3b03cd-c551-444a-ade6-3d70d9127e50, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+[MingSky] probe: gap between two updates 233 ms; cameras rendered 2 ms in it (longest 0 ms)
+Checking path access for umod-compiled-1c3b03cd-c551-444a-ade6-3d70d9127e50, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+[VModular] panel created
+Added VModPanelAsset asset VModular 패널 (917c8296-d5bf-4ec4-9d71-599fca6e9012)
+[MingSky] probe: gap between two updates 282 ms; cameras rendered 1 ms in it (longest 0 ms)
+Checking path access for umod-compiled-1c3b03cd-c551-444a-ade6-3d70d9127e50, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Registered StructuredData type VModEntry
+[VModular] bound 8 items, host vmodular 2.0.0-p1, menu hash a9f91256
+Checking path access for umod-compiled-1c3b03cd-c551-444a-ade6-3d70d9127e50, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+[VModular] unbound (character changed)
+[VModular] bound 8 items, host vmodular 2.0.0-p1, menu hash a9f91256
+Checking path access for umod-compiled-1c3b03cd-c551-444a-ade6-3d70d9127e50, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+[VModular] unbound (character changed)
+[VModular] applied 2 of 2 saved values
+[VModular] bound 8 items, host vmodular 2.0.0-p1, menu hash a9f91256
+Checking path access for umod-compiled-1c3b03cd-c551-444a-ade6-3d70d9127e50, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+[LocalResourceMonitor] Checking references to prop://data/Props/zz-wbb013-prop.warudo
+[LocalResourceMonitor] Reloading asset: zz-wbb013 prop (f4fee1a9-2f1c-4a0e-853f-17e578be0705)
+Unloaded ModHost<ZzFeat_ZzProp> at file:///C:/Program Files (x86)/Steam/steamapps/common/Warudo/Warudo_Data/StreamingAssets/Props/zz-wbb013-prop.warudo
+Found assets
+	Assets/_WBB_Temp_do_not_edit_20261219-054851_2927/Build/Prop.prefab
+VRC Conversion - Bones: Finished in 0 ms
+VRC Conversion - Colliders: Finished in 0 ms
+Available skinned mesh renderers: 
+Available mesh renderers: Prop(Clone)
+Available materials: Default-Material
+Checking path access for umod-compiled-1c3b03cd-c551-444a-ade6-3d70d9127e50, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+Checking path access for umod-compiled-1c3b03cd-c551-444a-ade6-3d70d9127e50, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+[MingSky] probe: gap between two updates 4993 ms; cameras rendered 1 ms in it (longest 0 ms)
+Checking path access for umod-compiled-1c3b03cd-c551-444a-ade6-3d70d9127e50, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+[LocalResourceMonitor] Checking references to character://data/Characters/zz-wbb013-charB.warudo
+[LocalResourceMonitor] Reloading asset: zz-wbb013 charB (f455571b-383c-4387-b39e-9611812d561b)
+StudioRaming.VModular.VModularBlendshapeSync
+StudioRaming.VModular.VModularConstraintKind
+StudioRaming.VModular.VModularUpMode
+StudioRaming.VModular.VModularAxes
+StudioRaming.VModular.VModularConstraintSource
+StudioRaming.VModular.VModularConstraint
+StudioRaming.VModular.VModularConstraintDriver
+StudioRaming.VModular.VModularConstraintMath
+StudioRaming.VModular.VModularMenuHost
+StudioRaming.VModular.VModularItemKind
+StudioRaming.VModular.VModularShapeTarget
+StudioRaming.VModular.VModularMaterialTarget
+StudioRaming.VModular.VModularMenuItem
+StudioRaming.VModular.VModularRestFrames
+StudioRaming.VModular.VModularRuleKind
+StudioRaming.VModular.VModularConditionKind
+StudioRaming.VModular.VModularRuleCondition
+StudioRaming.VModular.VModularRuleAction
+StudioRaming.VModular.VModularRuleProperty
+StudioRaming.VModular.VModularWire
+StudioRaming.VModular.VModularBlendshapeSync+Binding
+StudioRaming.VModular.VModularConstraintMath+Source
+StudioRaming.VModular.VModularConstraintMath+Frame
+StudioRaming.VModular.VModularConstraintMath+UpSetup
+StudioRaming.VModular.VModularMenuHost+ShapeSlot
+StudioRaming.VModular.VModularRestFrames+PositionMap
+Found assets
+	Assets/_WBB_Temp_do_not_edit_20261219-061945_6036/Build/Character.prefab
+All humanoid bones are normalized. Skipping bone normalization
+Normalize Bones: Finished in 0 ms
+VRC Conversion - Bones: Finished in 0 ms
+VRC Conversion - Colliders: Finished in 0 ms
+Available skinned mesh renderers: Body, Outfit/OutfitBody
+Available mesh renderers: Armature/Hips/Spine/Chest/Head/HatBone$97128aef-1472-4838-addd-9018c287d4dd/HatCube, Armature/Hips/Spine/Chest/CapeCube$a544e9b5-913c-4cb2-a546-daa595d87494
+Available materials: Body, OutRed, HatOrange, CapeGreen
+Available VRM blendshape clips: 
+[VModular] unbound (character reloaded)
+[VModular] applied 2 of 2 saved values
+[VModular] bound 8 items, host vmodular 2.0.0-p1, menu hash a9f91256
+Checking path access for umod-compiled-1c3b03cd-c551-444a-ade6-3d70d9127e50, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null

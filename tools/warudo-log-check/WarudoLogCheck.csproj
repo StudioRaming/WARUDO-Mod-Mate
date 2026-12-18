@@ -8,6 +8,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../Assets/StudioRaming/WarudoBatchBuilder/Editor/Shared/WbbBuildStamp.cs" Link="WbbBuildStamp.cs" />
+    <None Include="fixtures/**" CopyToOutputDirectory="PreserveNewest" />
     <Compile Include="$(MSBuildThisFileDirectory)../../Assets/StudioRaming/WarudoBatchBuilder/Editor/Shared/WbbWarudoLog.Parse.cs" Link="WbbWarudoLog.Parse.cs" />
   </ItemGroup>
 </Project>

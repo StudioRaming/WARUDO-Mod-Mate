@@ -40,7 +40,7 @@ namespace StudioRaming.WarudoBatchBuilder
                 menu.AddDisabledItem(LC("Library.MenuRebuildMissing"));
             }
 
-            if (target.warudoErrors > 0)
+            if (target.warudoContent != null)
             {
                 menu.AddSeparator("");
                 menu.AddItem(LC("Library.MenuRevealWarudoLog"), false, delegate
